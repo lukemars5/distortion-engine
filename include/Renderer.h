@@ -26,5 +26,6 @@ private:
 
 	Shader m_shader{};
 	unsigned int m_VAO{};
-	unsigned int m_texture{};
+	unsigned int m_texture_1{};
+	unsigned int m_texture_2{};
 };

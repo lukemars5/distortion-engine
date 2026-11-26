@@ -48,19 +48,20 @@ void Renderer::Initialise(const int width, const int height)
 	glVertexAttribPointer(2, 2, GL_FLOAT, GL_FALSE, 8 * sizeof(float), (void*)(6 * sizeof(float)));
 	glEnableVertexAttribArray(2);
 
+	glGenTextures(1, &m_texture_1);
+	glBindTexture(GL_TEXTURE_2D, m_texture_1);
+
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
 
-	glGenTextures(1, &m_texture);
-	glBindTexture(GL_TEXTURE_2D, m_texture);
-
 	int textureWidth;
 	int textureHeight;
 	int channels;
-	unsigned char* data{ stbi_load("assets/textures/wall.jpg", &textureWidth, &textureHeight, &channels, 0) };
+	stbi_set_flip_vertically_on_load(true);
 
+	unsigned char* data{ stbi_load("assets/textures/wall.jpg", &textureWidth, &textureHeight, &channels, 0) };
 	if (data)
 	{
 		glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, textureWidth, textureHeight, 0, GL_RGB, GL_UNSIGNED_BYTE, data);
@@ -70,10 +71,32 @@ void Renderer::Initialise(const int width, const int height)
 	{
 		std::cout << "Failed to load texture" << std::endl;
 	}
+	stbi_image_free(data);
 
+	glGenTextures(1, &m_texture_2);
+	glBindTexture(GL_TEXTURE_2D, m_texture_2);
+
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+
+	data = stbi_load("assets/textures/awesome_face.png", &textureWidth, &textureHeight, &channels, 0);
+	if (data)
+	{
+		glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, textureWidth, textureHeight, 0, GL_RGBA, GL_UNSIGNED_BYTE, data);
+		glGenerateMipmap(GL_TEXTURE_2D);
+	}
+	else
+	{
+		std::cout << "Failed to load texture" << std::endl;
+	}
 	stbi_image_free(data);
 
 	m_shader.Use();
+
+	m_shader.SetInt("texture_1", 0);
+	m_shader.SetInt("texture_2", 1);
 }
 
 void Renderer::Clear()
@@ -86,9 +109,13 @@ void Renderer::Render()
 {
 	if (!m_VAO) return;
 
+	glActiveTexture(GL_TEXTURE0);
+	glBindTexture(GL_TEXTURE_2D, m_texture_1);
+	glActiveTexture(GL_TEXTURE1);
+	glBindTexture(GL_TEXTURE_2D, m_texture_2);
+
 	m_shader.Use();
 
-	glBindTexture(GL_TEXTURE_2D, m_texture);
 	glBindVertexArray(m_VAO);
 	glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
 }

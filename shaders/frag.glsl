@@ -5,9 +5,10 @@ out vec4 FragColor;
 in vec3 vertexColor;
 in vec2 texCoord;
 
-uniform sampler2D ourTexture;
+uniform sampler2D texture_1;
+uniform sampler2D texture_2;
 
 void main()
 {
-    FragColor = texture(ourTexture, texCoord);
+    FragColor = mix(texture(texture_1, texCoord), texture(texture_2, texCoord), 0.2);
 }

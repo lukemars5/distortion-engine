@@ -1,6 +1,8 @@
 #include "Renderer.h"
 
+#include <fstream>
 #include <iostream>
+#include <sstream>
 
 #include <glad/gl.h>
 #include <GLFW/glfw3.h>
@@ -17,7 +19,8 @@ void Renderer::Initialise(const int width, const int height)
 	glDepthFunc(GL_LESS);
 
 	unsigned int vertexShader{ glCreateShader(GL_VERTEX_SHADER) };
-	glShaderSource(vertexShader, 1, &m_vertexShaderSource, nullptr);
+	const char* vertexShaderSource{ LoadShader("shaders/vertex.glsl") };
+	glShaderSource(vertexShader, 1, &vertexShaderSource, nullptr);
 
 	if (!CompileShader(vertexShader))
 	{
@@ -26,7 +29,8 @@ void Renderer::Initialise(const int width, const int height)
 	}
 
 	unsigned int fragmentShader{ glCreateShader(GL_FRAGMENT_SHADER) };
-	glShaderSource(fragmentShader, 1, &m_fragmentShaderSource, nullptr);
+	const char* fragmentShaderSource{ LoadShader("shaders/frag.glsl") };
+	glShaderSource(fragmentShader, 1, &fragmentShaderSource, nullptr);
 
 	if (!CompileShader(fragmentShader))
 	{
@@ -79,6 +83,25 @@ void Renderer::Render() const
 
 	glBindVertexArray(m_VAO);
 	glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, nullptr);
+}
+
+const char* Renderer::LoadShader(const std::string& path)
+{
+	static std::string shaderSource;
+	const std::ifstream file(path);
+
+	if (!file.is_open())
+	{
+		std::cerr << "Failed to open shader: " << path << std::endl;
+		return "";
+	}
+
+	std::stringstream buffer;
+	buffer << file.rdbuf();
+
+	shaderSource = buffer.str();
+
+	return shaderSource.c_str();
 }
 
 bool Renderer::CompileShader(const unsigned int shader)

@@ -30,6 +30,8 @@ add_executable(distortion-engine
 		include/Renderer.h
 		src/Renderer.cpp
 		include/Constants.h
+		include/Shader.h
+		src/Shader.cpp
 )
 
 add_custom_target(CopyShaders

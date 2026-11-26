@@ -32,22 +32,29 @@ add_executable(distortion-engine
 		include/Constants.h
 		include/Shader.h
 		src/Shader.cpp
+#		external/include/stb_image.h
 )
 
-add_custom_target(CopyShaders
+add_custom_target(CopyAssets
 		COMMAND ${CMAKE_COMMAND} -E copy_directory
 		"${CMAKE_CURRENT_SOURCE_DIR}/shaders"
 		"${CMAKE_CURRENT_BINARY_DIR}/shaders"
-		COMMENT "Copying shaders..."
+
+		COMMAND ${CMAKE_COMMAND} -E copy_directory
+		"${CMAKE_CURRENT_SOURCE_DIR}/assets"
+		"${CMAKE_CURRENT_BINARY_DIR}/assets"
+
+		COMMENT "Copying assets..."
 )
 
-add_dependencies(distortion-engine CopyShaders)
+add_dependencies(distortion-engine CopyAssets)
 
 target_compile_definitions(distortion-engine PRIVATE GLFW_INCLUDE_NONE)
 
 target_include_directories(distortion-engine
 		PUBLIC
 		${CMAKE_CURRENT_SOURCE_DIR}/include
+		${CMAKE_CURRENT_SOURCE_DIR}/external/include
 )
 
 target_link_libraries(distortion-engine

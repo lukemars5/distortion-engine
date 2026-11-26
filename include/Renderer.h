@@ -16,12 +16,11 @@ private:
 	static bool CompileShader(unsigned int shader);
 	bool LinkProgram(unsigned int vertexShader, unsigned int fragmentShader);
 
-	std::array<float, 12> m_vertices[12]{ {
-		 0.5f,  0.5f, 0.0f,
-		 0.5f, -0.5f, 0.0f,
-		-0.5f, -0.5f, 0.0f,
-		-0.5f,  0.5f, 0.0f,
-	} };
+	std::array<float, 18> m_vertices = {
+		0.5f, -0.5f, 0.0f,  1.0f, 0.0f, 0.0f,
+	   -0.5f, -0.5f, 0.0f,  0.0f, 1.0f, 0.0f,
+		0.0f,  0.5f, 0.0f,  0.0f, 0.0f, 1.0f,
+   };
 
 	std::array<unsigned int, 6> m_indices{ {
 			0, 1, 3,

@@ -1,0 +1,22 @@
+# CMake build output
+/out/
+/build/
+/cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Compiled output
+*.exe
+*.dll
+*.lib
+*.obj
+*.pdb
+
+/.idea

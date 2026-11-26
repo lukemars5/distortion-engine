@@ -32,6 +32,15 @@ add_executable(distortion-engine
 		include/Constants.h
 )
 
+add_custom_target(CopyShaders
+		COMMAND ${CMAKE_COMMAND} -E copy_directory
+		"${CMAKE_CURRENT_SOURCE_DIR}/shaders"
+		"${CMAKE_CURRENT_BINARY_DIR}/shaders"
+		COMMENT "Copying shaders..."
+)
+
+add_dependencies(distortion-engine CopyShaders)
+
 target_compile_definitions(distortion-engine PRIVATE GLFW_INCLUDE_NONE)
 
 target_include_directories(distortion-engine
@@ -45,5 +54,3 @@ target_link_libraries(distortion-engine
 		glad
 		glm
 )
-
-file(COPY ${CMAKE_CURRENT_SOURCE_DIR}/shaders DESTINATION ${CMAKE_BINARY_DIR})

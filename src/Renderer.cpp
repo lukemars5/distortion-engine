@@ -1,10 +1,54 @@
 #include "Renderer.h"
 
+#include <iostream>
 #include <glad/gl.h>
 
 void Renderer::Initialise(const int width, const int height)
 {
 	glViewport(0, 0, width, height);
+
+	std::cout << "OpenGL Version: " << glGetString(GL_VERSION) << std::endl;
+	std::cout << "Renderer: " << glGetString(GL_RENDERER) << std::endl;
+	std::cout << "Vendor: " << glGetString(GL_VENDOR) << std::endl;
+
+	glEnable(GL_DEPTH_TEST);
+	glDepthFunc(GL_LESS);
+
+	unsigned int vertexShader{ glCreateShader(GL_VERTEX_SHADER) };
+	glShaderSource(vertexShader, 1, &m_vertexShaderSource, nullptr);
+
+	if (!CompileShader(vertexShader))
+	{
+		glDeleteShader(vertexShader);
+		return;
+	}
+
+	unsigned int fragmentShader{ glCreateShader(GL_FRAGMENT_SHADER) };
+	glShaderSource(fragmentShader, 1, &m_fragmentShaderSource, nullptr);
+
+	if (!CompileShader(fragmentShader))
+	{
+		glDeleteShader(vertexShader);
+		glDeleteShader(fragmentShader);
+		return;
+	}
+
+	const bool isProgramLinked{ LinkProgram(vertexShader, fragmentShader) };
+
+	glDeleteShader(vertexShader);
+	glDeleteShader(fragmentShader);
+
+	if (!isProgramLinked) return;
+
+	glGenVertexArrays(1, &m_VAO);
+	glBindVertexArray(m_VAO);
+
+	glGenBuffers(1, &m_VBO);
+	glBindBuffer(GL_ARRAY_BUFFER, m_VBO);
+	glBufferData(GL_ARRAY_BUFFER, sizeof(m_vertices), m_vertices, GL_STATIC_DRAW);
+
+	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*) 0);
+	glEnableVertexAttribArray(0);
 }
 
 void Renderer::Clear()
@@ -13,4 +57,55 @@ void Renderer::Clear()
 	glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 }
 
-void Renderer::Render() {}
+void Renderer::Render() const
+{
+	if (!m_shaderProgram || !m_VAO) return;
+
+	glUseProgram(m_shaderProgram);
+	glBindVertexArray(m_VAO);
+	glDrawArrays(GL_TRIANGLES, 0, 3);
+}
+
+bool Renderer::CompileShader(const unsigned int shader)
+{
+	glCompileShader(shader);
+
+	int success{};
+	glGetShaderiv(shader, GL_COMPILE_STATUS, &success);
+
+	if (!success)
+	{
+		char infoLog[512];
+		glGetShaderInfoLog(shader, 512, nullptr, infoLog);
+		std::cerr << "ERROR::SHADER::COMPILATION_FAILED\n" << infoLog << std::endl;
+
+		return false;
+	}
+
+	return true;
+}
+
+bool Renderer::LinkProgram(const unsigned int vertexShader, const unsigned int fragmentShader)
+{
+	m_shaderProgram = glCreateProgram();
+	glAttachShader(m_shaderProgram, vertexShader);
+	glAttachShader(m_shaderProgram, fragmentShader);
+	glLinkProgram(m_shaderProgram);
+
+	int success{};
+	glGetProgramiv(m_shaderProgram, GL_LINK_STATUS, &success);
+
+	if (!success)
+	{
+		char infoLog[512];
+		glGetProgramInfoLog(m_shaderProgram, 512, nullptr, infoLog);
+		std::cerr << "ERROR::SHADER::PROGRAM::LINKING_FAILED\n" << infoLog << std::endl;
+
+		glDeleteProgram(m_shaderProgram);
+		m_shaderProgram = 0;
+
+		return false;
+	}
+
+	return true;
+}

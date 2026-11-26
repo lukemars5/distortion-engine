@@ -22,6 +22,21 @@ FetchContent_MakeAvailable(imgui-glfw-glad-glm)
 
 add_executable(distortion-engine
 		src/main.cpp
+		include/Window.h
+		src/Window.cpp
+		include/Window.h
+		src/Engine.cpp
+		include/Engine.h
+		include/Renderer.h
+		src/Renderer.cpp
+		include/Constants.h
+)
+
+target_compile_definitions(distortion-engine PRIVATE GLFW_INCLUDE_NONE)
+
+target_include_directories(distortion-engine
+		PUBLIC
+		${CMAKE_CURRENT_SOURCE_DIR}/include
 )
 
 target_link_libraries(distortion-engine

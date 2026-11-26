@@ -1,7 +1,9 @@
 #include "Renderer.h"
 
 #include <iostream>
+
 #include <glad/gl.h>
+#include <GLFW/glfw3.h>
 
 void Renderer::Initialise(const int width, const int height)
 {
@@ -69,6 +71,12 @@ void Renderer::Render() const
 	if (!m_shaderProgram || !m_VAO) return;
 
 	glUseProgram(m_shaderProgram);
+
+	float time{ (float)glfwGetTime() };
+	float greenValue{ sin(time) / 2.0f + 0.5f };
+	int vertexColorLocation{ glGetUniformLocation(m_shaderProgram, "ourColor") };
+	glUniform4f(vertexColorLocation, 0.0f, greenValue, 0.0f, 1.0f);
+
 	glBindVertexArray(m_VAO);
 	glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, nullptr);
 }

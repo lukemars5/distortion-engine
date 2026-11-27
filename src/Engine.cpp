@@ -81,7 +81,7 @@ void Engine::MouseCallback(GLFWwindow* window, const double xPosition, const dou
 	const float xPositionF{ static_cast<float>(xPosition) };
 	const float yPositionF{ static_cast<float>(yPosition) };
 
-	if (!engine->m_firstMouse)
+	if (engine->m_firstMouse)
 	{
 		engine->m_lastX = xPositionF;
 		engine->m_lastY = yPositionF;

@@ -11,7 +11,7 @@ public:
 	void Run();
 
 private:
-	void ProcessInput() const;
+	void ProcessInput();
 
 	Window m_window;
 	Renderer m_renderer;

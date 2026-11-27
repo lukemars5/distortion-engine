@@ -94,6 +94,26 @@ void Renderer::Initialise(const int width, const int height)
 	m_shader.SetInt("texture_2", 1);
 }
 
+void Renderer::MoveCameraForward()
+{
+	m_cameraPosition += m_cameraSpeed * m_cameraFront;
+}
+
+void Renderer::MoveCameraBack()
+{
+	m_cameraPosition -= m_cameraSpeed * m_cameraFront;
+}
+
+void Renderer::MoveCameraLeft()
+{
+	m_cameraPosition -= glm::normalize(glm::cross(m_cameraFront, m_cameraUp)) * m_cameraSpeed;
+}
+
+void Renderer::MoveCameraRight()
+{
+	m_cameraPosition += glm::normalize(glm::cross(m_cameraFront, m_cameraUp)) * m_cameraSpeed;
+}
+
 void Renderer::Clear()
 {
 	glClearColor(0.4f, 0.6f, 0.9f, 1.0f);
@@ -109,18 +129,14 @@ void Renderer::Render()
 	glActiveTexture(GL_TEXTURE1);
 	glBindTexture(GL_TEXTURE_2D, m_texture_2);
 
-	// Matrix4 modelMatrix{ Matrix4(1.0f) };
-	// modelMatrix = glm::rotate(modelMatrix, (float)glfwGetTime() * glm::radians(-55.0f), Vector3(0.5f, 1.0f, 0.0f));
-
-	Matrix4 viewMatrix{ Matrix4(1.0f) };
-	viewMatrix = glm::translate(viewMatrix, Vector3(0.0f, 0.0f, -3.0f));
-
 	const Matrix4 projectionMatrix{ glm::perspective(glm::radians(45.0f), (float)kScreenWidth / (float)kScreenHeight, 0.1f, 100.0f) };
-
-	m_shader.SetMatrix4("view", viewMatrix);
 	m_shader.SetMatrix4("projection", projectionMatrix);
 
 	m_shader.Use();
+
+	Matrix4 viewMatrix{ Matrix4(1.0f) };
+	viewMatrix = glm::lookAt(m_cameraPosition, m_cameraPosition + m_cameraFront, m_cameraUp);
+	m_shader.SetMatrix4("view", viewMatrix);
 
 	glBindVertexArray(m_VAO);
 	for (int i = 0; i < m_cubePositions.size(); ++i)
@@ -128,7 +144,7 @@ void Renderer::Render()
 		Matrix4 modelMatrix{ Matrix4(1.0f) };
 		modelMatrix = glm::translate(modelMatrix, m_cubePositions[i]);
 		const float angle{ 20.0f * i };
-		modelMatrix = glm::rotate(modelMatrix, (float)glfwGetTime() * (glm::radians(angle) + 1), Vector3(.0f, 0.3f, 0.5f));
+		modelMatrix = glm::rotate(modelMatrix, (float)glfwGetTime() * (glm::radians(angle) + 1), Vector3(0.0f, 0.3f, 0.5f));
 		m_shader.SetMatrix4("model", modelMatrix);
 
 		glDrawArrays(GL_TRIANGLES, 0, 36);

@@ -30,10 +30,28 @@
  	}
 }
 
- void Engine::ProcessInput() const
+ void Engine::ProcessInput()
  {
  	if (glfwGetKey(m_window.GetWindow(), GLFW_KEY_ESCAPE) == GLFW_PRESS)
  	{
  		glfwSetWindowShouldClose(m_window.GetWindow(), true);
+ 	}
+
+ 	if (glfwGetKey(m_window.GetWindow(), GLFW_KEY_W) == GLFW_PRESS)
+ 	{
+ 		m_renderer.MoveCameraForward();
+ 	}
+ 	if (glfwGetKey(m_window.GetWindow(), GLFW_KEY_S) == GLFW_PRESS)
+ 	{
+ 		m_renderer.MoveCameraBack();
+ 	}
+
+ 	if (glfwGetKey(m_window.GetWindow(), GLFW_KEY_A) == GLFW_PRESS)
+ 	{
+ 		m_renderer.MoveCameraLeft();
+ 	}
+ 	if (glfwGetKey(m_window.GetWindow(), GLFW_KEY_D) == GLFW_PRESS)
+ 	{
+ 		m_renderer.MoveCameraRight();
  	}
  }

@@ -5,10 +5,10 @@
 #define STB_IMAGE_IMPLEMENTATION
 #include <stb_image.h>
 #include <glad/gl.h>
-#include <GLFW/glfw3.h>
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
 
+#include "Constants.h"
 #include "Shader.h"
 
 void Renderer::Initialise(const int width, const int height)
@@ -113,11 +113,17 @@ void Renderer::Render()
 	glActiveTexture(GL_TEXTURE1);
 	glBindTexture(GL_TEXTURE_2D, m_texture_2);
 
-	Matrix4 transform{ Matrix4(1.0f) };
-	transform = glm::translate(transform, Vector3(0.5f, -0.5f, 0.0f));
-	transform = glm::rotate(transform, (float)glfwGetTime(), Vector3(0.0f, 0.0f, 1.0f));
-	transform = glm::scale(transform, Vector3(0.5f, 0.5f, 0.5f));
-	m_shader.SetMatrix4("transform", transform);
+	Matrix4 modelMatrix{ Matrix4(1.0f) };
+	modelMatrix = glm::rotate(modelMatrix, glm::radians(-55.0f), Vector3(1.0f, 0.0f, 0.0f));
+
+	Matrix4 viewMatrix{ Matrix4(1.0f) };
+	viewMatrix = glm::translate(viewMatrix, Vector3(0.0f, 0.0f, -3.0f));
+
+	Matrix4 projectionMatrix{ glm::perspective(glm::radians(45.0f), (float)kScreenWidth / (float)kScreenHeight, 0.1f, 100.0f) };
+
+	m_shader.SetMatrix4("model", modelMatrix);
+	m_shader.SetMatrix4("view", viewMatrix);
+	m_shader.SetMatrix4("projection", projectionMatrix);
 
 	m_shader.Use();
 

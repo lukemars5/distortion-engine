@@ -45,6 +45,15 @@ void Engine::ProcessInput(const float deltaTime)
 		glfwSetWindowShouldClose(m_window.GetWindow(), true);
 	}
 
+	if (glfwGetKey(m_window.GetWindow(), GLFW_KEY_Q) == GLFW_PRESS)
+	{
+		glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
+	}
+	if (glfwGetKey(m_window.GetWindow(), GLFW_KEY_E) == GLFW_PRESS)
+	{
+		glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
+	}
+
 	if (glfwGetKey(m_window.GetWindow(), GLFW_KEY_W) == GLFW_PRESS)
 	{
 		m_camera.MoveForward(deltaTime);

@@ -96,22 +96,22 @@ void Renderer::Initialise(const int width, const int height)
 
 void Renderer::MoveCameraForward()
 {
-	m_cameraPosition += m_cameraSpeed * m_cameraFront;
+	m_cameraPosition += m_cameraSpeed * m_cameraFront * m_deltaTime;
 }
 
 void Renderer::MoveCameraBack()
 {
-	m_cameraPosition -= m_cameraSpeed * m_cameraFront;
+	m_cameraPosition -= m_cameraSpeed * m_cameraFront * m_deltaTime;
 }
 
 void Renderer::MoveCameraLeft()
 {
-	m_cameraPosition -= glm::normalize(glm::cross(m_cameraFront, m_cameraUp)) * m_cameraSpeed;
+	m_cameraPosition -= glm::normalize(glm::cross(m_cameraFront, m_cameraUp)) * m_cameraSpeed * m_deltaTime;
 }
 
 void Renderer::MoveCameraRight()
 {
-	m_cameraPosition += glm::normalize(glm::cross(m_cameraFront, m_cameraUp)) * m_cameraSpeed;
+	m_cameraPosition += glm::normalize(glm::cross(m_cameraFront, m_cameraUp)) * m_cameraSpeed * m_deltaTime;
 }
 
 void Renderer::Clear()
@@ -123,6 +123,9 @@ void Renderer::Clear()
 void Renderer::Render()
 {
 	if (!m_VAO) return;
+	const float currentTime{ static_cast<float>(glfwGetTime()) };
+	m_deltaTime = currentTime - m_lastFrame;
+	m_lastFrame = currentTime;
 
 	glActiveTexture(GL_TEXTURE0);
 	glBindTexture(GL_TEXTURE_2D, m_texture_1);

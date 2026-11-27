@@ -83,5 +83,8 @@ private:
 	Vector3 m_cameraPosition{ Vector3(0.0f, 0.0f, 3.0f) };
 	Vector3 m_cameraFront{ Vector3(0.0f, 0.0f, -1.0f) };
 	Vector3 m_cameraUp{ Vector3(0.0f, 1.0f, 0.0f) };
-	float m_cameraSpeed{ 0.05f };
+	float m_cameraSpeed{ 10.0f };
+
+	float m_deltaTime{};
+	float m_lastFrame{};
 };

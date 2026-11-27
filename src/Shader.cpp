@@ -49,17 +49,17 @@ void Shader::Use()
 	glUseProgram(m_id);
 }
 
-void Shader::SetBool(const std::string& name, bool value) const
+void Shader::SetBool(const std::string& name, const bool value) const
 {
 	glUniform1i(glGetUniformLocation(m_id, name.c_str()), (int)value);
 }
 
-void Shader::SetInt(const std::string& name, int value) const
+void Shader::SetInt(const std::string& name, const int value) const
 {
 	glUniform1i(glGetUniformLocation(m_id, name.c_str()), value);
 }
 
-void Shader::SetFloat(const std::string& name, float value) const
+void Shader::SetFloat(const std::string& name, const float value) const
 {
 	glUniform1f(glGetUniformLocation(m_id, name.c_str()), value);
 }
@@ -107,7 +107,7 @@ bool Shader::CompileShader(const unsigned int shader)
 	return true;
 }
 
-void Shader::LinkProgram(unsigned int vertexShader, unsigned int fragmentShader)
+void Shader::LinkProgram(const unsigned int vertexShader, const unsigned int fragmentShader)
 {
 	m_id = glCreateProgram();
 	glAttachShader(m_id, vertexShader);

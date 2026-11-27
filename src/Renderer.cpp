@@ -128,8 +128,10 @@ void Renderer::Render(const Camera& camera, const float aspectRatio)
 	constexpr Vector3 lightPosition{ Vector3(1.2f, 1.0f, 2.0f) };
 
 	m_shader.Use();
-	m_shader.SetVector3("lightColor", Vector3(1.0f, 1.0f, 1.0f));
-	m_shader.SetVector3("lightPosition", lightPosition);
+	m_shader.SetVector3("light.position", lightPosition);
+	m_shader.SetVector3("light.ambient", Vector3(0.2f));
+	m_shader.SetVector3("light.diffuse", Vector3(0.5f));
+	m_shader.SetVector3("light.specular", Vector3(1.0f));
 	m_shader.SetVector3("material.ambient", Vector3(1.0f, 0.5f, 0.31f));
 	m_shader.SetVector3("material.diffuse", Vector3(1.0f, 0.5f, 0.31f));
 	m_shader.SetVector3("material.specular", Vector3(0.5f, 0.5f, 0.5f));

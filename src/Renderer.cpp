@@ -6,7 +6,6 @@
 #include <stb_image.h>
 #include <glad/gl.h>
 #include <GLFW/glfw3.h>
-#include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
 
@@ -114,10 +113,10 @@ void Renderer::Render()
 	glActiveTexture(GL_TEXTURE1);
 	glBindTexture(GL_TEXTURE_2D, m_texture_2);
 
-	glm::mat4 transform{ glm::mat4(1.0f) };
-	transform = glm::translate(transform, glm::vec3(0.5f, -0.5f, 0.0f));
-	transform = glm::rotate(transform, (float)glfwGetTime(), glm::vec3(0.0f, 0.0f, 1.0f));
-	transform = glm::scale(transform, glm::vec3(0.5f, 0.5f, 0.5f));
+	Matrix4 transform{ Matrix4(1.0f) };
+	transform = glm::translate(transform, Vector3(0.5f, -0.5f, 0.0f));
+	transform = glm::rotate(transform, (float)glfwGetTime(), Vector3(0.0f, 0.0f, 1.0f));
+	transform = glm::scale(transform, Vector3(0.5f, 0.5f, 0.5f));
 	m_shader.SetMatrix4("transform", transform);
 
 	m_shader.Use();

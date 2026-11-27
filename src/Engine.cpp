@@ -2,8 +2,9 @@
 
 #include <iostream>
 
+#include <glad/gl.h>
+
 #include "Constants.h"
-#include "glad/gl.h"
 
  Engine::Engine() : m_window(kScreenWidth, kScreenHeight, "OpenGL 3.3") {}
 

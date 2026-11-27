@@ -64,7 +64,7 @@ void Shader::SetFloat(const std::string& name, float value) const
 	glUniform1f(glGetUniformLocation(m_id, name.c_str()), value);
 }
 
-void Shader::SetMatrix4(const std::string& name, const glm::mat4& matrix) const
+void Shader::SetMatrix4(const std::string& name, const Matrix4& matrix) const
 {
 	glUniformMatrix4fv(glGetUniformLocation(m_id, name.c_str()), 1, GL_FALSE, &matrix[0][0]);
 }

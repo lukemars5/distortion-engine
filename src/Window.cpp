@@ -2,7 +2,7 @@
 
 #include <iostream>
 
-#include "glad/gl.h"
+#include <glad/gl.h>
 
 Window::Window(const int width, const int height, const char* title)
 {

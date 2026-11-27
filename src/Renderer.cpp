@@ -5,7 +5,6 @@
 #define STB_IMAGE_IMPLEMENTATION
 #include <stb_image.h>
 #include <glad/gl.h>
-#include <GLFW/glfw3.h>
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
 
@@ -28,69 +27,86 @@ void Renderer::Initialise(const int width, const int height)
 		return;
 	}
 
+	if (!m_lightShader.Initialise("shaders/vertex.glsl", "shaders/lightFrag.glsl"))
+	{
+		std::cerr << "Failed to initialise light Shader class" << std::endl;
+		return;
+	}
+
 	glGenVertexArrays(1, &m_VAO);
-	glBindVertexArray(m_VAO);
 
 	unsigned int VBO{};
 	glGenBuffers(1, &VBO);
 	glBindBuffer(GL_ARRAY_BUFFER, VBO);
 	glBufferData(GL_ARRAY_BUFFER, m_vertices.size() * sizeof(float), m_vertices.data(), GL_STATIC_DRAW);
 
-	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 5 * sizeof(float), (void*)0);
+	glBindVertexArray(m_VAO);
+
+	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 8 * sizeof(float), (void*)0);
 	glEnableVertexAttribArray(0);
 
-	glVertexAttribPointer(1, 2, GL_FLOAT, GL_FALSE, 5 * sizeof(float), (void*)(3 * sizeof(float)));
+	glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 8 * sizeof(float), (void*)(3 * sizeof(float)));
 	glEnableVertexAttribArray(1);
 
-	glGenTextures(1, &m_texture_1);
-	glBindTexture(GL_TEXTURE_2D, m_texture_1);
+	// glVertexAttribPointer(2, 2, GL_FLOAT, GL_FALSE, 6 * sizeof(float), (void*)(6 * sizeof(float)));
+	// glEnableVertexAttribArray(2);
 
-	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
-	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
-	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
-	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+	glGenVertexArrays(1, &m_lightVAO);
+	glBindVertexArray(m_lightVAO);
+	glBindBuffer(GL_ARRAY_BUFFER, VBO);
+	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 8 * sizeof(float), (void*)0);
+	glEnableVertexAttribArray(0);
 
-	int textureWidth;
-	int textureHeight;
-	int channels;
-	stbi_set_flip_vertically_on_load(true);
-
-	unsigned char* data{ stbi_load("assets/textures/wall.jpg", &textureWidth, &textureHeight, &channels, 0) };
-	if (data)
-	{
-		glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, textureWidth, textureHeight, 0, GL_RGB, GL_UNSIGNED_BYTE, data);
-		glGenerateMipmap(GL_TEXTURE_2D);
-	}
-	else
-	{
-		std::cout << "Failed to load texture" << std::endl;
-	}
-	stbi_image_free(data);
-
-	glGenTextures(1, &m_texture_2);
-	glBindTexture(GL_TEXTURE_2D, m_texture_2);
-
-	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
-	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
-	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
-	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
-
-	data = stbi_load("assets/textures/awesome_face.png", &textureWidth, &textureHeight, &channels, 0);
-	if (data)
-	{
-		glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, textureWidth, textureHeight, 0, GL_RGBA, GL_UNSIGNED_BYTE, data);
-		glGenerateMipmap(GL_TEXTURE_2D);
-	}
-	else
-	{
-		std::cout << "Failed to load texture" << std::endl;
-	}
-	stbi_image_free(data);
+	// glGenTextures(1, &m_texture_1);
+	// glBindTexture(GL_TEXTURE_2D, m_texture_1);
+	//
+	// glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
+	// glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
+	// glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
+	// glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+	//
+	// int textureWidth;
+	// int textureHeight;
+	// int channels;
+	// stbi_set_flip_vertically_on_load(true);
+	//
+	// unsigned char* data{ stbi_load("assets/textures/wall.jpg", &textureWidth, &textureHeight, &channels, 0) };
+	// if (data)
+	// {
+	// 	glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, textureWidth, textureHeight, 0, GL_RGB, GL_UNSIGNED_BYTE, data);
+	// 	glGenerateMipmap(GL_TEXTURE_2D);
+	// }
+	// else
+	// {
+	// 	std::cout << "Failed to load texture" << std::endl;
+	// }
+	// stbi_image_free(data);
+	//
+	// glGenTextures(1, &m_texture_2);
+	// glBindTexture(GL_TEXTURE_2D, m_texture_2);
+	//
+	// glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
+	// glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
+	// glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+	// glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+	//
+	// data = stbi_load("assets/textures/awesome_face.png", &textureWidth, &textureHeight, &channels, 0);
+	// if (data)
+	// {
+	// 	glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, textureWidth, textureHeight, 0, GL_RGBA, GL_UNSIGNED_BYTE, data);
+	// 	glGenerateMipmap(GL_TEXTURE_2D);
+	// }
+	// else
+	// {
+	// 	std::cout << "Failed to load texture" << std::endl;
+	// }
+	// stbi_image_free(data);
+	//
+	// m_shader.Use();
+	// m_shader.SetInt("texture_1", 0);
+	// m_shader.SetInt("texture_2", 1);
 
 	m_shader.Use();
-
-	m_shader.SetInt("texture_1", 0);
-	m_shader.SetInt("texture_2", 1);
 }
 
 void Renderer::Clear()
@@ -103,26 +119,36 @@ void Renderer::Render(const Camera& camera, const float aspectRatio)
 {
 	if (!m_VAO) return;
 
-	glActiveTexture(GL_TEXTURE0);
-	glBindTexture(GL_TEXTURE_2D, m_texture_1);
+	// glActiveTexture(GL_TEXTURE0);
+	// glBindTexture(GL_TEXTURE_2D, m_texture_1);
+	//
+	// glActiveTexture(GL_TEXTURE1);
+	// glBindTexture(GL_TEXTURE_2D, m_texture_2);
 
-	glActiveTexture(GL_TEXTURE1);
-	glBindTexture(GL_TEXTURE_2D, m_texture_2);
+	constexpr Vector3 lightPosition{ Vector3(1.2f, 1.0f, 2.0f) };
 
 	m_shader.Use();
-
+	m_shader.SetVector3("objectColor", Vector3(1.0f, 0.5f, 0.31f));
+	m_shader.SetVector3("lightColor", Vector3(1.0f, 1.0f, 1.0f));
+	m_shader.SetVector3("lightPosition", lightPosition);
 	m_shader.SetMatrix4("projection", camera.GetProjectionMatrix(aspectRatio));
 	m_shader.SetMatrix4("view", camera.GetViewMatrix());
+	m_shader.SetVector3("viewPosition", camera.GetPosition());
+
+	Matrix4 modelMatrix{ Matrix4(1.0f) };
+	m_shader.SetMatrix4("model", modelMatrix);
 
 	glBindVertexArray(m_VAO);
-	for (int i = 0; i < m_cubePositions.size(); ++i)
-	{
-		Matrix4 modelMatrix{ Matrix4(1.0f) };
-		modelMatrix = glm::translate(modelMatrix, m_cubePositions[i]);
-		const float angle{ 20.0f * i };
-		modelMatrix = glm::rotate(modelMatrix, (float)glfwGetTime() * (glm::radians(angle) + 1), Vector3(0.0f, 0.3f, 0.5f));
-		m_shader.SetMatrix4("model", modelMatrix);
+	glDrawArrays(GL_TRIANGLES, 0, 36);
 
-		glDrawArrays(GL_TRIANGLES, 0, 36);
-	}
+	m_lightShader.Use();
+	m_lightShader.SetMatrix4("projection", camera.GetProjectionMatrix(aspectRatio));
+	m_lightShader.SetMatrix4("view", camera.GetViewMatrix());
+	modelMatrix = Matrix4(1.0f);
+	modelMatrix = glm::translate(modelMatrix, lightPosition);
+	modelMatrix = glm::scale(modelMatrix, Vector3(0.2f));
+	m_lightShader.SetMatrix4("model", modelMatrix);
+
+	glBindVertexArray(m_lightVAO);
+	glDrawArrays(GL_TRIANGLES, 0, 36);
 }

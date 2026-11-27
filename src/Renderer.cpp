@@ -137,6 +137,12 @@ void Renderer::Render()
 
 	m_shader.Use();
 
+	Vector3 front;
+	front.x = cos(glm::radians(yaw)) * cos(glm::radians(pitch));
+	front.y = sin(glm::radians(pitch));
+	front.z = sin(glm::radians(yaw)) * cos(glm::radians(pitch));
+	m_cameraFront = glm::normalize(front);
+
 	Matrix4 viewMatrix{ Matrix4(1.0f) };
 	viewMatrix = glm::lookAt(m_cameraPosition, m_cameraPosition + m_cameraFront, m_cameraUp);
 	m_shader.SetMatrix4("view", viewMatrix);

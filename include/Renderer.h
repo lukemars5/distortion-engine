@@ -4,6 +4,10 @@
 
 #include "Shader.h"
 
+// eww
+inline float yaw{ -90.0f };
+inline float pitch{ 0.0f };
+
 class Renderer
 {
 public:

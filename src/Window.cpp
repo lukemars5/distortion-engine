@@ -4,6 +4,8 @@
 
 #include <glad/gl.h>
 
+#include "Renderer.h"
+
 Window::Window(const int width, const int height, const char* title)
 {
 	glfwInit();
@@ -21,7 +23,9 @@ Window::Window(const int width, const int height, const char* title)
 	}
 
 	glfwMakeContextCurrent(m_window);
+	glfwSetInputMode(m_window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
 	glfwSetFramebufferSizeCallback(m_window, FramebufferSizeCallback);
+	glfwSetCursorPosCallback(m_window, MouseCallback);
 }
 
 void Window::SwapBuffers() const
@@ -34,7 +38,31 @@ GLFWwindow* Window::GetWindow() const
 	return m_window;
 }
 
-void Window::FramebufferSizeCallback(GLFWwindow* window, int width, int height)
+void Window::FramebufferSizeCallback(GLFWwindow* window, const int width, const int height)
 {
 	glViewport(0, 0, width, height);
+}
+
+void Window::MouseCallback(GLFWwindow* window, const double xPosition, const double yPosition)
+{
+	float xOffset = xPosition - lastX;
+	float yOffset = lastY - yPosition;
+	lastX = xPosition;
+	lastY = yPosition;
+
+	constexpr float sensitivity = 0.1f;
+	xOffset *= sensitivity;
+	yOffset *= sensitivity;
+
+	yaw += xOffset;
+	pitch += yOffset;
+
+	if (pitch > 89.0f)
+	{
+		pitch = 89.0f;
+	}
+	if (pitch < -89.0f)
+	{
+		pitch = -89.0f;
+	}
 }

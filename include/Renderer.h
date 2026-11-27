@@ -14,6 +14,8 @@ public:
 	void Render(const Camera& camera, float aspectRatio);
 
 private:
+	static unsigned int LoadTexture(const std::string& path);
+
 	std::array<float, 288> m_vertices = {
 		// Back face (-Z)
 		-0.5f, -0.5f, -0.5f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f,

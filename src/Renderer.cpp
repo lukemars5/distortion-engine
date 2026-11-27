@@ -129,3 +129,54 @@ void Renderer::Render(const Camera& camera, const float aspectRatio)
 	glBindVertexArray(m_lightVAO);
 	glDrawArrays(GL_TRIANGLES, 0, 36);
 }
+
+unsigned int Renderer::LoadTexture(const std::string& path)
+{
+	unsigned int id;
+	glGenTextures(1, &id);
+
+	int width;
+	int height;
+	int components;
+
+	if (unsigned char* data{ stbi_load(path.c_str(), &width, &height, &components, 0) })
+	{
+		GLenum format;
+		if (components == 1)
+		{
+			format = GL_RED;
+		}
+		else if (components == 3)
+		{
+			format = GL_RGB;
+		}
+		else if (components == 4)
+		{
+			format = GL_RGBA;
+		}
+		else
+		{
+			std::cerr << "Invalid number of components on " << path << std::endl;
+			std::cout << "Texture failed to load at path: " << path << std::endl;
+			return id;
+		}
+
+		glBindTexture(GL_TEXTURE_2D, id);
+		glTexImage2D(GL_TEXTURE_2D, 0, format, width, height, 0, format, GL_UNSIGNED_BYTE, data);
+		glGenerateMipmap(GL_TEXTURE_2D);
+
+		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
+		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
+		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
+		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+
+		stbi_image_free(data);
+	}
+	else
+	{
+		std::cout << "Texture failed to load at path: " << path << std::endl;
+		stbi_image_free(data);
+	}
+
+	return id;
+}

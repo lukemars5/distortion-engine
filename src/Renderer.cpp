@@ -5,6 +5,7 @@
 #define STB_IMAGE_IMPLEMENTATION
 #include <stb_image.h>
 #include <glad/gl.h>
+#include <GLFW/glfw3.h>
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
 
@@ -63,6 +64,7 @@ void Renderer::Initialise(const int width, const int height)
 	m_cubeShader.Use();
 	m_cubeShader.SetInt("material.diffuse", 0);
 	m_cubeShader.SetInt("material.specular", 1);
+	// m_cubeShader.SetFloat("pointLights[0].constant", 1.0f);
 }
 
 void Renderer::Clear()
@@ -80,13 +82,12 @@ void Renderer::Render(const Camera& camera, const float aspectRatio)
 	glActiveTexture(GL_TEXTURE1);
 	glBindTexture(GL_TEXTURE_2D, m_specularMap);
 
-	constexpr Vector3 lightPosition{ Vector3(1.2f, 1.0f, 2.0f) };
-
 	m_cubeShader.Use();
-	m_cubeShader.SetVector3("light.direction", Vector3(-0.2f, -1.0f, -0.3f));
-	m_cubeShader.SetVector3("light.ambient", Vector3(0.2f));
-	m_cubeShader.SetVector3("light.diffuse", Vector3(0.5f));
-	m_cubeShader.SetVector3("light.specular", Vector3(1.0f));
+	m_cubeShader.SetVector3("directionalLight.direction", Vector3(-0.2f, -1.0f, -0.3f));
+	m_cubeShader.SetVector3("directionalLight.ambient", Vector3(0.05f));
+	m_cubeShader.SetVector3("directionalLight.diffuse", Vector3(0.4f));
+	m_cubeShader.SetVector3("directionalLight.specular", Vector3(0.5f));
+
 	m_cubeShader.SetFloat("material.shininess", 32.0f);
 	m_cubeShader.SetVector3("viewPosition", camera.GetPosition());
 
@@ -100,7 +101,7 @@ void Renderer::Render(const Camera& camera, const float aspectRatio)
 		Matrix4 modelMatrix{ Matrix4(1.0f) };
 		modelMatrix = glm::translate(modelMatrix, m_cubePositions[i]);
 		const float angle = 20.0f * i;
-		modelMatrix = glm::rotate(modelMatrix, glm::radians(angle), glm::vec3(1.0f, 0.3f, 0.5f));
+		modelMatrix = glm::rotate(modelMatrix, (float)glfwGetTime() * (glm::radians(angle) + 1), Vector3(1.0f, 0.3f, 0.5f));
 		m_cubeShader.SetMatrix4("model", modelMatrix);
 
 		glDrawArrays(GL_TRIANGLES, 0, 36);

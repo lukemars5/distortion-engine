@@ -109,20 +109,28 @@ void Renderer::Render()
 	glActiveTexture(GL_TEXTURE1);
 	glBindTexture(GL_TEXTURE_2D, m_texture_2);
 
-	Matrix4 modelMatrix{ Matrix4(1.0f) };
-	modelMatrix = glm::rotate(modelMatrix, (float)glfwGetTime() * glm::radians(-55.0f), Vector3(0.5f, 1.0f, 0.0f));
+	// Matrix4 modelMatrix{ Matrix4(1.0f) };
+	// modelMatrix = glm::rotate(modelMatrix, (float)glfwGetTime() * glm::radians(-55.0f), Vector3(0.5f, 1.0f, 0.0f));
 
 	Matrix4 viewMatrix{ Matrix4(1.0f) };
 	viewMatrix = glm::translate(viewMatrix, Vector3(0.0f, 0.0f, -3.0f));
 
 	const Matrix4 projectionMatrix{ glm::perspective(glm::radians(45.0f), (float)kScreenWidth / (float)kScreenHeight, 0.1f, 100.0f) };
 
-	m_shader.SetMatrix4("model", modelMatrix);
 	m_shader.SetMatrix4("view", viewMatrix);
 	m_shader.SetMatrix4("projection", projectionMatrix);
 
 	m_shader.Use();
 
 	glBindVertexArray(m_VAO);
-	glDrawArrays(GL_TRIANGLES, 0, 36);
+	for (int i = 0; i < m_cubePositions.size(); ++i)
+	{
+		Matrix4 modelMatrix{ Matrix4(1.0f) };
+		modelMatrix = glm::translate(modelMatrix, m_cubePositions[i]);
+		const float angle{ 20.0f * i };
+		modelMatrix = glm::rotate(modelMatrix, (float)glfwGetTime() * (glm::radians(angle) + 1), Vector3(.0f, 0.3f, 0.5f));
+		m_shader.SetMatrix4("model", modelMatrix);
+
+		glDrawArrays(GL_TRIANGLES, 0, 36);
+	}
 }

@@ -5,6 +5,7 @@
 #define STB_IMAGE_IMPLEMENTATION
 #include <stb_image.h>
 #include <glad/gl.h>
+#include <GLFW/glfw3.h>
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
 
@@ -35,11 +36,6 @@ void Renderer::Initialise(const int width, const int height)
 	glGenBuffers(1, &VBO);
 	glBindBuffer(GL_ARRAY_BUFFER, VBO);
 	glBufferData(GL_ARRAY_BUFFER, m_vertices.size() * sizeof(float), m_vertices.data(), GL_STATIC_DRAW);
-
-	unsigned int EBO{};
-	glGenBuffers(1, &EBO);
-	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, EBO);
-	glBufferData(GL_ELEMENT_ARRAY_BUFFER, m_indices.size() * sizeof(float), m_indices.data(), GL_STATIC_DRAW);
 
 	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 5 * sizeof(float), (void*)0);
 	glEnableVertexAttribArray(0);
@@ -114,12 +110,12 @@ void Renderer::Render()
 	glBindTexture(GL_TEXTURE_2D, m_texture_2);
 
 	Matrix4 modelMatrix{ Matrix4(1.0f) };
-	modelMatrix = glm::rotate(modelMatrix, glm::radians(-55.0f), Vector3(1.0f, 0.0f, 0.0f));
+	modelMatrix = glm::rotate(modelMatrix, (float)glfwGetTime() * glm::radians(-55.0f), Vector3(0.5f, 1.0f, 0.0f));
 
 	Matrix4 viewMatrix{ Matrix4(1.0f) };
 	viewMatrix = glm::translate(viewMatrix, Vector3(0.0f, 0.0f, -3.0f));
 
-	Matrix4 projectionMatrix{ glm::perspective(glm::radians(45.0f), (float)kScreenWidth / (float)kScreenHeight, 0.1f, 100.0f) };
+	const Matrix4 projectionMatrix{ glm::perspective(glm::radians(45.0f), (float)kScreenWidth / (float)kScreenHeight, 0.1f, 100.0f) };
 
 	m_shader.SetMatrix4("model", modelMatrix);
 	m_shader.SetMatrix4("view", viewMatrix);
@@ -128,5 +124,5 @@ void Renderer::Render()
 	m_shader.Use();
 
 	glBindVertexArray(m_VAO);
-	glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
+	glDrawArrays(GL_TRIANGLES, 0, 36);
 }

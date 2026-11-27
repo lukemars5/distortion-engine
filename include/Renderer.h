@@ -2,24 +2,16 @@
 
 #include <array>
 
+#include "Camera.h"
 #include "Shader.h"
-
-// eww
-inline float yaw{ -90.0f };
-inline float pitch{ 0.0f };
 
 class Renderer
 {
 public:
 	void Initialise(int width, int height);
 
-	void MoveCameraForward();
-	void MoveCameraBack();
-	void MoveCameraLeft();
-	void MoveCameraRight();
-
 	static void Clear();
-	void Render();
+	void Render(const Camera& camera, float aspectRatio);
 
 private:
 	std::array<float, 180> m_vertices = {
@@ -83,12 +75,4 @@ private:
 	unsigned int m_VAO{};
 	unsigned int m_texture_1{};
 	unsigned int m_texture_2{};
-
-	Vector3 m_cameraPosition{ Vector3(0.0f, 0.0f, 3.0f) };
-	Vector3 m_cameraFront{ Vector3(0.0f, 0.0f, -1.0f) };
-	Vector3 m_cameraUp{ Vector3(0.0f, 1.0f, 0.0f) };
-	float m_cameraSpeed{ 10.0f };
-
-	float m_deltaTime{};
-	float m_lastFrame{};
 };

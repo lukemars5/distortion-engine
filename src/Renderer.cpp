@@ -9,7 +9,6 @@
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
 
-#include "Constants.h"
 #include "Shader.h"
 
 void Renderer::Initialise(const int width, const int height)
@@ -94,58 +93,26 @@ void Renderer::Initialise(const int width, const int height)
 	m_shader.SetInt("texture_2", 1);
 }
 
-void Renderer::MoveCameraForward()
-{
-	m_cameraPosition += m_cameraSpeed * m_cameraFront * m_deltaTime;
-}
-
-void Renderer::MoveCameraBack()
-{
-	m_cameraPosition -= m_cameraSpeed * m_cameraFront * m_deltaTime;
-}
-
-void Renderer::MoveCameraLeft()
-{
-	m_cameraPosition -= glm::normalize(glm::cross(m_cameraFront, m_cameraUp)) * m_cameraSpeed * m_deltaTime;
-}
-
-void Renderer::MoveCameraRight()
-{
-	m_cameraPosition += glm::normalize(glm::cross(m_cameraFront, m_cameraUp)) * m_cameraSpeed * m_deltaTime;
-}
-
 void Renderer::Clear()
 {
 	glClearColor(0.4f, 0.6f, 0.9f, 1.0f);
 	glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 }
 
-void Renderer::Render()
+void Renderer::Render(const Camera& camera, const float aspectRatio)
 {
 	if (!m_VAO) return;
-	const float currentTime{ static_cast<float>(glfwGetTime()) };
-	m_deltaTime = currentTime - m_lastFrame;
-	m_lastFrame = currentTime;
 
 	glActiveTexture(GL_TEXTURE0);
 	glBindTexture(GL_TEXTURE_2D, m_texture_1);
+
 	glActiveTexture(GL_TEXTURE1);
 	glBindTexture(GL_TEXTURE_2D, m_texture_2);
 
-	const Matrix4 projectionMatrix{ glm::perspective(glm::radians(45.0f), (float)kScreenWidth / (float)kScreenHeight, 0.1f, 100.0f) };
-	m_shader.SetMatrix4("projection", projectionMatrix);
-
 	m_shader.Use();
 
-	Vector3 front;
-	front.x = cos(glm::radians(yaw)) * cos(glm::radians(pitch));
-	front.y = sin(glm::radians(pitch));
-	front.z = sin(glm::radians(yaw)) * cos(glm::radians(pitch));
-	m_cameraFront = glm::normalize(front);
-
-	Matrix4 viewMatrix{ Matrix4(1.0f) };
-	viewMatrix = glm::lookAt(m_cameraPosition, m_cameraPosition + m_cameraFront, m_cameraUp);
-	m_shader.SetMatrix4("view", viewMatrix);
+	m_shader.SetMatrix4("projection", camera.GetProjectionMatrix(aspectRatio));
+	m_shader.SetMatrix4("view", camera.GetViewMatrix());
 
 	glBindVertexArray(m_VAO);
 	for (int i = 0; i < m_cubePositions.size(); ++i)

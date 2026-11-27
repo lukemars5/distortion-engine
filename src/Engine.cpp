@@ -6,9 +6,13 @@
 
 #include "Constants.h"
 
- Engine::Engine() : m_window(kScreenWidth, kScreenHeight, "OpenGL 3.3") {}
+Engine::Engine() : m_window(kScreenWidth, kScreenHeight, "OpenGL 3.3")
+{
+	glfwSetWindowUserPointer(m_window.GetWindow(), this);
+	glfwSetCursorPosCallback(m_window.GetWindow(), MouseCallback);
+}
 
- void Engine::Run()
+void Engine::Run()
 {
 	if (!gladLoadGL(glfwGetProcAddress))
 	{
@@ -16,42 +20,70 @@
 		return;
 	}
 
- 	m_renderer.Initialise(kScreenWidth, kScreenHeight);
+	m_renderer.Initialise(kScreenWidth, kScreenHeight);
 
- 	while (!glfwWindowShouldClose(m_window.GetWindow()))
- 	{
- 		ProcessInput();
+	while (!glfwWindowShouldClose(m_window.GetWindow()))
+	{
+		const float currentFrame{ static_cast<float>(glfwGetTime()) };
+		const float deltaTime{ currentFrame - m_lastFrame };
+		m_lastFrame = currentFrame;
 
- 		m_renderer.Clear();
- 		m_renderer.Render();
+		ProcessInput(deltaTime);
 
- 		m_window.SwapBuffers();
- 		glfwPollEvents();
- 	}
+		m_renderer.Clear();
+		m_renderer.Render(m_camera, static_cast<float>(kScreenWidth / kScreenHeight));
+
+		m_window.SwapBuffers();
+		glfwPollEvents();
+	}
 }
 
- void Engine::ProcessInput()
- {
- 	if (glfwGetKey(m_window.GetWindow(), GLFW_KEY_ESCAPE) == GLFW_PRESS)
- 	{
- 		glfwSetWindowShouldClose(m_window.GetWindow(), true);
- 	}
+void Engine::ProcessInput(const float deltaTime)
+{
+	if (glfwGetKey(m_window.GetWindow(), GLFW_KEY_ESCAPE) == GLFW_PRESS)
+	{
+		glfwSetWindowShouldClose(m_window.GetWindow(), true);
+	}
 
- 	if (glfwGetKey(m_window.GetWindow(), GLFW_KEY_W) == GLFW_PRESS)
- 	{
- 		m_renderer.MoveCameraForward();
- 	}
- 	if (glfwGetKey(m_window.GetWindow(), GLFW_KEY_S) == GLFW_PRESS)
- 	{
- 		m_renderer.MoveCameraBack();
- 	}
+	if (glfwGetKey(m_window.GetWindow(), GLFW_KEY_W) == GLFW_PRESS)
+	{
+		m_camera.MoveForward(deltaTime);
+	}
+	if (glfwGetKey(m_window.GetWindow(), GLFW_KEY_S) == GLFW_PRESS)
+	{
+		m_camera.MoveBackward(deltaTime);
+	}
 
- 	if (glfwGetKey(m_window.GetWindow(), GLFW_KEY_A) == GLFW_PRESS)
- 	{
- 		m_renderer.MoveCameraLeft();
- 	}
- 	if (glfwGetKey(m_window.GetWindow(), GLFW_KEY_D) == GLFW_PRESS)
- 	{
- 		m_renderer.MoveCameraRight();
- 	}
- }
+	if (glfwGetKey(m_window.GetWindow(), GLFW_KEY_A) == GLFW_PRESS)
+	{
+		m_camera.MoveLeft(deltaTime);
+	}
+	if (glfwGetKey(m_window.GetWindow(), GLFW_KEY_D) == GLFW_PRESS)
+	{
+		m_camera.MoveRight(deltaTime);
+	}
+}
+
+void Engine::MouseCallback(GLFWwindow* window, const double xPosition, const double yPosition)
+{
+	Engine* engine{ static_cast<Engine*>(glfwGetWindowUserPointer(window)) };
+	if (!engine) return;
+
+	const float xPositionF{ static_cast<float>(xPosition) };
+	const float yPositionF{ static_cast<float>(yPosition) };
+
+	if (!engine->m_firstMouse)
+	{
+		engine->m_lastX = xPositionF;
+		engine->m_lastY = yPositionF;
+		engine->m_firstMouse = false;
+	}
+
+	const float xOffset{ xPositionF - engine->m_lastX };
+	const float yOffset{ engine->m_lastY - yPositionF };
+
+	engine->m_lastX = xPositionF;
+	engine->m_lastY = yPositionF;
+
+	engine->m_camera.ProcessMouseMovement(xOffset, yOffset);
+}

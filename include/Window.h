@@ -18,8 +18,5 @@ public:
 	GLFWwindow* GetWindow() const;
 
 private:
-	static void FramebufferSizeCallback(GLFWwindow* window, int width, int height);
-	static void MouseCallback(GLFWwindow* window, double xPosition, double yPosition);
-
 	GLFWwindow* m_window;
 };

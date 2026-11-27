@@ -32,8 +32,9 @@ add_executable(distortion-engine
 		include/Constants.h
 		include/Shader.h
 		src/Shader.cpp
-#		external/include/stb_image.h
 		include/Maths.h
+		include/Camera.h
+		src/Camera.cpp
 )
 
 add_custom_target(CopyAssets

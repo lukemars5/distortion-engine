@@ -83,31 +83,28 @@ void Renderer::Render(const Camera& camera, const float aspectRatio)
 	constexpr Vector3 lightPosition{ Vector3(1.2f, 1.0f, 2.0f) };
 
 	m_cubeShader.Use();
-	m_cubeShader.SetVector3("light.position", lightPosition);
+	m_cubeShader.SetVector3("light.direction", Vector3(-0.2f, -1.0f, -0.3f));
 	m_cubeShader.SetVector3("light.ambient", Vector3(0.2f));
 	m_cubeShader.SetVector3("light.diffuse", Vector3(0.5f));
 	m_cubeShader.SetVector3("light.specular", Vector3(1.0f));
 	m_cubeShader.SetFloat("material.shininess", 32.0f);
-	m_cubeShader.SetMatrix4("projection", camera.GetProjectionMatrix(aspectRatio));
-	m_cubeShader.SetMatrix4("view", camera.GetViewMatrix());
 	m_cubeShader.SetVector3("viewPosition", camera.GetPosition());
 
-	Matrix4 modelMatrix{ Matrix4(1.0f) };
-	m_cubeShader.SetMatrix4("model", modelMatrix);
+	m_cubeShader.SetMatrix4("projection", camera.GetProjectionMatrix(aspectRatio));
+	m_cubeShader.SetMatrix4("view", camera.GetViewMatrix());
 
 	glBindVertexArray(m_VAO);
-	glDrawArrays(GL_TRIANGLES, 0, 36);
 
-	m_lightShader.Use();
-	m_lightShader.SetMatrix4("projection", camera.GetProjectionMatrix(aspectRatio));
-	m_lightShader.SetMatrix4("view", camera.GetViewMatrix());
-	modelMatrix = Matrix4(1.0f);
-	modelMatrix = glm::translate(modelMatrix, lightPosition);
-	modelMatrix = glm::scale(modelMatrix, Vector3(0.2f));
-	m_lightShader.SetMatrix4("model", modelMatrix);
+	for (int i = 0; i < m_cubePositions.size(); ++i)
+	{
+		Matrix4 modelMatrix{ Matrix4(1.0f) };
+		modelMatrix = glm::translate(modelMatrix, m_cubePositions[i]);
+		const float angle = 20.0f * i;
+		modelMatrix = glm::rotate(modelMatrix, glm::radians(angle), glm::vec3(1.0f, 0.3f, 0.5f));
+		m_cubeShader.SetMatrix4("model", modelMatrix);
 
-	glBindVertexArray(m_lightVAO);
-	glDrawArrays(GL_TRIANGLES, 0, 36);
+		glDrawArrays(GL_TRIANGLES, 0, 36);
+	}
 }
 
 unsigned int Renderer::LoadTexture(const std::string& path)

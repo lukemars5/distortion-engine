@@ -13,7 +13,7 @@ struct Material {
 };
 
 struct Light {
-    vec3 position;
+    vec3 direction;
     vec3 ambient;
     vec3 diffuse;
     vec3 specular;
@@ -28,7 +28,7 @@ void main()
     vec3 ambient = light.ambient * vec3(texture(material.diffuse, uv));
 
     vec3 norm = normalize(normal);
-    vec3 lightDirection = normalize(light.position - fragPosition);
+    vec3 lightDirection = normalize(-light.direction);
     float diff = max(dot(norm, lightDirection), 0.0);
     vec3 diffuse = light.diffuse * diff * vec3(texture(material.diffuse, uv));
 

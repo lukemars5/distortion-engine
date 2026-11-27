@@ -77,10 +77,9 @@ private:
 		Vector3(-1.3f,  1.0f, -1.5f)
 	};
 
-	Shader m_shader{};
+	Shader m_cubeShader{};
 	Shader m_lightShader{};
 	unsigned int m_VAO{};
 	unsigned int m_lightVAO{};
-	unsigned int m_texture_1{};
-	unsigned int m_texture_2{};
+	unsigned int m_diffuseMap{};
 };

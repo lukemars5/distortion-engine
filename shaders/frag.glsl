@@ -4,15 +4,10 @@ out vec4 FragColor;
 
 in vec3 fragPosition;
 in vec3 normal;
-
-//in vec2 texCoord;
-//
-//uniform sampler2D texture_1;
-//uniform sampler2D texture_2;
+in vec2 uv;
 
 struct Material {
-    vec3 ambient;
-    vec3 diffuse;
+    sampler2D diffuse;
     vec3 specular;
     float shininess;
 };
@@ -30,14 +25,12 @@ uniform vec3 viewPosition;
 
 void main()
 {
-//    FragColor = mix(texture(texture_1, texCoord), texture(texture_2, texCoord), 0.2);
-
-    vec3 ambient = light.ambient * material.ambient;
+    vec3 ambient = light.ambient * vec3(texture(material.diffuse, uv));
 
     vec3 norm = normalize(normal);
     vec3 lightDirection = normalize(light.position - fragPosition);
     float diff = max(dot(norm, lightDirection), 0.0);
-    vec3 diffuse = light.diffuse * (diff * material.diffuse);
+    vec3 diffuse = light.diffuse * diff * vec3(texture(material.diffuse, uv));
 
     vec3 viewDirection = normalize(viewPosition - fragPosition);
     vec3 reflectDirection = reflect(-lightDirection, norm);

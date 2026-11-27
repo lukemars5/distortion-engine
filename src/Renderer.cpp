@@ -57,32 +57,12 @@ void Renderer::Initialise(const int width, const int height)
 	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 8 * sizeof(float), (void*)0);
 	glEnableVertexAttribArray(0);
 
-	glGenTextures(1, &m_diffuseMap);
-	glBindTexture(GL_TEXTURE_2D, m_diffuseMap);
-
-	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
-	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
-	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
-	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
-
-	int textureWidth;
-	int textureHeight;
-	int channels;
-	stbi_set_flip_vertically_on_load(true);
-
-	unsigned char* data{ stbi_load("assets/textures/container.png", &textureWidth, &textureHeight, &channels, 0) };
-	if (data)
-	{
-		glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, textureWidth, textureHeight, 0, GL_RGBA, GL_UNSIGNED_BYTE, data);
-		glGenerateMipmap(GL_TEXTURE_2D);
-	}
-	else
-	{
-		std::cout << "Failed to load texture" << std::endl;
-	}
-	stbi_image_free(data);
+	m_diffuseMap = LoadTexture("assets/textures/container_d.png");
+	m_specularMap = LoadTexture("assets/textures/container_s.png");
 
 	m_cubeShader.Use();
+	m_cubeShader.SetInt("material.diffuse", 0);
+	m_cubeShader.SetInt("material.specular", 1);
 }
 
 void Renderer::Clear()
@@ -97,6 +77,8 @@ void Renderer::Render(const Camera& camera, const float aspectRatio)
 
 	glActiveTexture(GL_TEXTURE0);
 	glBindTexture(GL_TEXTURE_2D, m_diffuseMap);
+	glActiveTexture(GL_TEXTURE1);
+	glBindTexture(GL_TEXTURE_2D, m_specularMap);
 
 	constexpr Vector3 lightPosition{ Vector3(1.2f, 1.0f, 2.0f) };
 
@@ -105,8 +87,6 @@ void Renderer::Render(const Camera& camera, const float aspectRatio)
 	m_cubeShader.SetVector3("light.ambient", Vector3(0.2f));
 	m_cubeShader.SetVector3("light.diffuse", Vector3(0.5f));
 	m_cubeShader.SetVector3("light.specular", Vector3(1.0f));
-	m_cubeShader.SetInt("material.diffuse", 0);
-	m_cubeShader.SetVector3("material.specular", Vector3(0.5f, 0.5f, 0.5f));
 	m_cubeShader.SetFloat("material.shininess", 32.0f);
 	m_cubeShader.SetMatrix4("projection", camera.GetProjectionMatrix(aspectRatio));
 	m_cubeShader.SetMatrix4("view", camera.GetViewMatrix());

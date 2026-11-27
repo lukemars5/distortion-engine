@@ -84,4 +84,5 @@ private:
 	unsigned int m_VAO{};
 	unsigned int m_lightVAO{};
 	unsigned int m_diffuseMap{};
+	unsigned int m_specularMap{};
 };

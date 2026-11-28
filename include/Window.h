@@ -12,6 +12,7 @@ class Window
 public:
 	Window() = delete;
 	Window(int width, int height, const char* title);
+	~Window();
 
 	void SwapBuffers() const;
 

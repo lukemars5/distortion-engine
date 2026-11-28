@@ -24,6 +24,17 @@ Window::Window(const int width, const int height, const char* title)
 	glfwSetInputMode(m_window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
 }
 
+Window::~Window()
+{
+	if (m_window)
+	{
+		glfwDestroyWindow(m_window);
+		m_window = nullptr;
+	}
+
+	glfwTerminate();
+}
+
 void Window::SwapBuffers() const
 {
 	glfwSwapBuffers(m_window);

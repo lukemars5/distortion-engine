@@ -103,11 +103,11 @@ void Model::ProcessNode(aiNode* node, const aiScene* scene)
 
 	for (unsigned int i = 0; i < node->mNumChildren; ++i)
 	{
-		ProcessNode(node->mNumChildren[i], scene);
+		ProcessNode(node->mChildren[i], scene);
 	}
 }
 
-Mesh Model::ProcessMesh(aiMesh* mesh, const aiScene* scene) const
+Mesh Model::ProcessMesh(aiMesh* mesh, const aiScene* scene)
 {
 	std::vector<Vertex> vertices;
 	std::vector<unsigned int> indices;
@@ -131,11 +131,11 @@ Mesh Model::ProcessMesh(aiMesh* mesh, const aiScene* scene) const
 			Vector2 uv{ Vector2(mesh->mTextureCoords[0][i].x, mesh->mTextureCoords[0][i].y) };
 			vertex.uv = uv;
 
-			vector = Vector3(mesh->mTangents[i].x, mesh->mTangents[i].y, mesh->mTangents[i].z);
-			vertex.tangent = vector;
-
-			vector = Vector3(mesh->mBitangents[i].x, mesh->mBitangents[i].y, mesh->mBitangents[i].z);
-			vertex.bitangent = vector;
+			// vector = Vector3(mesh->mTangents[i].x, mesh->mTangents[i].y, mesh->mTangents[i].z);
+			// vertex.tangent = vector;
+			//
+			// vector = Vector3(mesh->mBitangents[i].x, mesh->mBitangents[i].y, mesh->mBitangents[i].z);
+			// vertex.bitangent = vector;
 		}
 		else
 		{
@@ -156,13 +156,13 @@ Mesh Model::ProcessMesh(aiMesh* mesh, const aiScene* scene) const
 
 	aiMaterial* material{ scene->mMaterials[mesh->mMaterialIndex] };
 
-	std::vector<Texture> diffuseMaps{ LoadMaterialTextures(material, aiTextureType_DIFFUSE, "texture_d") };
+	std::vector<Texture> diffuseMaps{ LoadMaterialTextures(material, aiTextureType_DIFFUSE, "diffuse") };
 	textures.insert(textures.end(), diffuseMaps.begin(), diffuseMaps.end());
 
-	std::vector<Texture> specularMaps = LoadMaterialTextures(material, aiTextureType_SPECULAR, "texture_s");
+	std::vector<Texture> specularMaps = LoadMaterialTextures(material, aiTextureType_SPECULAR, "specular");
 	textures.insert(textures.end(), specularMaps.begin(), specularMaps.end());
 	// 3. normal maps
-	std::vector<Texture> normalMaps = LoadMaterialTextures(material, aiTextureType_NORMALS, "texture_n");
+	std::vector<Texture> normalMaps = LoadMaterialTextures(material, aiTextureType_NORMALS, "normal");
 	textures.insert(textures.end(), normalMaps.begin(), normalMaps.end());
 
 	return Mesh(vertices, indices, textures);

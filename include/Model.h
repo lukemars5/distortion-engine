@@ -19,7 +19,7 @@ private:
 
 	void LoadModel(const std::string& path);
 	void ProcessNode(aiNode* node, const aiScene* scene);
-	Mesh ProcessMesh(aiMesh* mesh, const aiScene* scene) const;
+	Mesh ProcessMesh(aiMesh* mesh, const aiScene* scene);
 	std::vector<Texture> LoadMaterialTextures(const aiMaterial* material, aiTextureType textureType, const std::string& name);
 
 	std::vector<Mesh> m_meshes;

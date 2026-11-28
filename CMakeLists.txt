@@ -11,6 +11,16 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 include(FetchContent)
 
 FetchContent_Declare(
+		imgui-glfw-glad-glm
+		GIT_REPOSITORY https://github.com/cmmw/imgui-glfw-glad-glm.git
+		GIT_TAG master
+)
+
+set(IGG_GLAD_GL_VERSION 3.3 CACHE STRING "")
+
+FetchContent_MakeAvailable(imgui-glfw-glad-glm)
+
+FetchContent_Declare(
 		assimp
 		GIT_REPOSITORY https://github.com/assimp/assimp.git
 		GIT_TAG v5.4.3
@@ -21,16 +31,6 @@ set(ASSIMP_BUILD_ASSIMP_TOOLS OFF CACHE BOOL "" FORCE)
 set(ASSIMP_INSTALL OFF CACHE BOOL "" FORCE)
 
 FetchContent_MakeAvailable(assimp)
-
-FetchContent_Declare(
-		imgui-glfw-glad-glm
-		GIT_REPOSITORY https://github.com/cmmw/imgui-glfw-glad-glm.git
-		GIT_TAG master
-)
-
-set(IGG_GLAD_GL_VERSION 3.3 CACHE STRING "")
-
-FetchContent_MakeAvailable(imgui-glfw-glad-glm)
 
 add_executable(distortion-engine
 		src/main.cpp
@@ -54,15 +54,21 @@ add_executable(distortion-engine
 )
 
 add_custom_target(CopyAssets
-		COMMAND ${CMAKE_COMMAND} -E copy_directory
-		"${CMAKE_CURRENT_SOURCE_DIR}/shaders"
-		"${CMAKE_CURRENT_BINARY_DIR}/shaders"
+		COMMAND ${CMAKE_COMMAND} -E rm -rf
+		"${CMAKE_CURRENT_BINARY_DIR}/assets"
 
 		COMMAND ${CMAKE_COMMAND} -E copy_directory
 		"${CMAKE_CURRENT_SOURCE_DIR}/assets"
 		"${CMAKE_CURRENT_BINARY_DIR}/assets"
 
-		COMMENT "Copying assets..."
+		COMMAND ${CMAKE_COMMAND} -E rm -rf
+		"${CMAKE_CURRENT_BINARY_DIR}/shaders"
+
+		COMMAND ${CMAKE_COMMAND} -E copy_directory
+		"${CMAKE_CURRENT_SOURCE_DIR}/shaders"
+		"${CMAKE_CURRENT_BINARY_DIR}/shaders"
+
+		COMMENT "Cleaning and copying assets..."
 )
 
 add_dependencies(distortion-engine CopyAssets)

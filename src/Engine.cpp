@@ -25,9 +25,16 @@ void Engine::Run()
 	m_renderer.Initialise(kScreenWidth, kScreenHeight);
 
 	Model* backpack{ new Model("assets/models/backpack.obj") };
-	Entity* entity{ m_scene.CreateEntity("backpack") };
-	entity->AddComponent<Transform>();
-	entity->AddComponent<MeshRenderer>(backpack);
+	Entity* entity_0{ m_scene.CreateEntity("backpack_0") };
+	Transform* transform{ entity_0->AddComponent<Transform>()};
+	transform->SetPosition(Vector3(0.0f, 0.0f, -15.0f));
+	entity_0->AddComponent<MeshRenderer>(backpack);
+
+	Entity* entity_1{ m_scene.CreateEntity("backpack_1") };
+	transform = entity_1->AddComponent<Transform>();
+	transform->SetPosition(Vector3(5.0f, 0.0f, -15.0f));
+	entity_1->AddComponent<MeshRenderer>(backpack);
+
 	m_scene.Initialise();
 
 	while (!glfwWindowShouldClose(m_window.GetWindow()))

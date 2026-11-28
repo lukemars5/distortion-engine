@@ -131,11 +131,14 @@ Mesh Model::ProcessMesh(aiMesh* mesh, const aiScene* scene)
 			Vector2 uv{ Vector2(mesh->mTextureCoords[0][i].x, mesh->mTextureCoords[0][i].y) };
 			vertex.uv = uv;
 
-			// vector = Vector3(mesh->mTangents[i].x, mesh->mTangents[i].y, mesh->mTangents[i].z);
-			// vertex.tangent = vector;
-			//
-			// vector = Vector3(mesh->mBitangents[i].x, mesh->mBitangents[i].y, mesh->mBitangents[i].z);
-			// vertex.bitangent = vector;
+			if (mesh->HasTangentsAndBitangents())
+			{
+				vector = Vector3(mesh->mTangents[i].x, mesh->mTangents[i].y, mesh->mTangents[i].z);
+				vertex.tangent = vector;
+
+				vector = Vector3(mesh->mBitangents[i].x, mesh->mBitangents[i].y, mesh->mBitangents[i].z);
+				vertex.bitangent = vector;
+			}
 		}
 		else
 		{

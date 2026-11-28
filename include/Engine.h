@@ -26,4 +26,6 @@ private:
 	float m_lastX{ kScreenWidth / 2.0f };
 	float m_lastY{ kScreenHeight / 2.0f };
 	bool m_firstMouse{ true };
+	bool m_renderWireframe{};
+	bool m_wireframePressed{};
 };

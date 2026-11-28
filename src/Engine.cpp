@@ -94,13 +94,16 @@ void Engine::ProcessInput(const float deltaTime)
 		glfwSetWindowShouldClose(m_window.GetWindow(), true);
 	}
 
-	if (glfwGetKey(m_window.GetWindow(), GLFW_KEY_Q) == GLFW_PRESS)
+	if (glfwGetKey(m_window.GetWindow(), GLFW_KEY_TAB) == GLFW_PRESS && !m_wireframePressed)
 	{
-		glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
+		m_renderWireframe = !m_renderWireframe;
+		m_wireframePressed = true;
+
+		glPolygonMode(GL_FRONT_AND_BACK, m_renderWireframe ? GL_LINE : GL_FILL);
 	}
-	if (glfwGetKey(m_window.GetWindow(), GLFW_KEY_E) == GLFW_PRESS)
+	if (glfwGetKey(m_window.GetWindow(), GLFW_KEY_TAB) == GLFW_RELEASE)
 	{
-		glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
+		m_wireframePressed = false;
 	}
 
 	if (glfwGetKey(m_window.GetWindow(), GLFW_KEY_W) == GLFW_PRESS)

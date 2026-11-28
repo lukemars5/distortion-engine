@@ -11,6 +11,21 @@ Mesh::Mesh(const std::vector<Vertex>& vertices, const std::vector<unsigned int>&
 	SetupMesh();
 }
 
+Mesh::Mesh(Mesh&& other) noexcept :
+	m_vertices(std::move(other.m_vertices)),
+	m_indices(std::move(other.m_indices)),
+	m_textures(std::move(other.m_textures)),
+	m_VAO(std::exchange(other.m_VAO, 0)),
+	m_VBO(std::exchange(other.m_VBO, 0)),
+	m_EBO(std::exchange(other.m_EBO, 0)) {}
+
+Mesh::~Mesh()
+{
+	glDeleteVertexArrays(1, &m_VAO);
+	glDeleteBuffers(1, &m_VBO);
+	glDeleteBuffers(1, &m_EBO);
+}
+
 void Mesh::Draw(const Shader& shader) const
 {
 	unsigned int diffuseIndex{ 1 };

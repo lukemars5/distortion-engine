@@ -61,10 +61,10 @@ vec3 CalcDirectionalLight(DirectionalLight light, vec3 normal, vec3 viewDirectio
 {
     vec3 lightDirection = normalize(-light.direction);
 
-    float diff = max(dot(normal, lightDirection), 0.0);
+    vec3 halfwayDirection = normalize(lightDirection + viewDirection);
+    float spec = pow(max(dot(normal, halfwayDirection), 0.0), material.shininess);
 
-    vec3 reflectDirection = reflect(-lightDirection, normal);
-    float spec = pow(max(dot(viewDirection, reflectDirection), 0.0), material.shininess);
+    float diff = max(dot(normal, lightDirection), 0.0);
 
     vec3 diffuseColor = objectColor;
     vec3 specularColor = vec3(1.0);

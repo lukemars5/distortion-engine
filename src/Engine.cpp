@@ -1,6 +1,8 @@
 #include "Engine.h"
 
 #include <iostream>
+#include <random>
+#include <string>
 
 #include <glad/gl.h>
 
@@ -25,15 +27,32 @@ void Engine::Run()
 	m_renderer.Initialise(kScreenWidth, kScreenHeight);
 
 	Model* backpack{ new Model("assets/models/backpack.obj") };
-	Entity* entity_0{ m_scene.CreateEntity("backpack_0") };
-	Transform* transform{ entity_0->AddComponent<Transform>()};
-	transform->SetPosition(Vector3(0.0f, 0.0f, -15.0f));
-	entity_0->AddComponent<MeshRenderer>(backpack);
+	constexpr int rows{ 5 };
+	constexpr int columns{ 5 };
+	constexpr float spacing{ 5.0f };
 
-	Entity* entity_1{ m_scene.CreateEntity("backpack_1") };
-	transform = entity_1->AddComponent<Transform>();
-	transform->SetPosition(Vector3(5.0f, 0.0f, -15.0f));
-	entity_1->AddComponent<MeshRenderer>(backpack);
+	std::random_device rd;
+	std::mt19937 gen(rd());
+	std::uniform_real_distribution<float> rotationDistribution(0.0f, 360.0f);
+
+	for (int i = 0; i < rows; ++i)
+	{
+		for (int j = 0; j < columns; ++j)
+		{
+			const float x{ j * spacing - (columns * spacing) / 2.0f };
+			const float y{ i * spacing - (rows * spacing) / 2.0f };
+
+			Entity* entity{ m_scene.CreateEntity("backpack_" + std::to_string(i) + "_" + std::to_string(j)) };
+
+			Transform& transform{ *entity->AddComponent<Transform>()};
+			transform.SetPosition(Vector3(x, y, -15.0f));
+
+			Vector3 rotationAngles{ Vector3(glm::radians(rotationDistribution(gen)), glm::radians(rotationDistribution(gen)), glm::radians(rotationDistribution(gen))) };
+			transform.SetRotation(Quaternion(rotationAngles));
+
+			entity->AddComponent<MeshRenderer>(backpack);
+		}
+	}
 
 	m_scene.Initialise();
 

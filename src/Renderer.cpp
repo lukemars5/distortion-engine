@@ -6,8 +6,6 @@
 // External
 #include <stb_image.h>
 #include <glad/gl.h>
-#include <glm/gtc/matrix_transform.hpp>
-#include <glm/gtc/type_ptr.hpp>
 
 #include "Model.h"
 #include "Shader.h"

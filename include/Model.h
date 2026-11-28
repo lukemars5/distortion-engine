@@ -10,7 +10,7 @@
 class Model
 {
 public:
-	Model(const std::string& path);
+	explicit Model(const std::string& path);
 
 	void Draw(const Shader& shader) const;
 

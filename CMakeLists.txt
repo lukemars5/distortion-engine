@@ -47,6 +47,8 @@ add_executable(distortion-engine
 		include/Maths.h
 		include/Camera.h
 		src/Camera.cpp
+		src/Mesh.cpp
+		include/Mesh.h
 )
 
 add_custom_target(CopyAssets

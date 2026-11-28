@@ -1,0 +1,38 @@
+#pragma once
+
+#include <string>
+
+#include "Maths.h"
+#include "Shader.h"
+
+struct Vertex
+{
+	Vector3 position;
+	Vector3 normal;
+	Vector2 uv;
+};
+
+struct Texture
+{
+	unsigned int id;
+	std::string name;
+};
+
+class Mesh
+{
+public:
+	Mesh(const std::vector<Vertex>& vertices, const std::vector<unsigned int>& indices, const std::vector<Texture>& textures);
+
+	void Draw(const Shader& shader) const;
+
+private:
+	void SetupMesh();
+
+	std::vector<Vertex> m_vertices;
+	std::vector<unsigned int> m_indices;
+	std::vector<Texture> m_textures;
+
+	unsigned int m_VAO;
+	unsigned int m_VBO;
+	unsigned int m_EBO;
+};

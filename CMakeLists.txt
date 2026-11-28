@@ -34,31 +34,17 @@ FetchContent_MakeAvailable(assimp)
 
 add_executable(distortion-engine
 		src/main.cpp
-		include/Window.h
 		src/Window.cpp
-		include/Window.h
 		src/Engine.cpp
-		include/Engine.h
-		include/Renderer.h
 		src/Renderer.cpp
-		include/Constants.h
-		include/Shader.h
 		src/Shader.cpp
-		include/Maths.h
-		include/Camera.h
 		src/Camera.cpp
 		src/Mesh.cpp
-		include/Mesh.h
 		src/Model.cpp
-		include/Model.h
 		src/Component.cpp
-		include/Component.h
 		src/Entity.cpp
-		include/Entity.h
 		src/Transform.cpp
-		include/Transform.h
 		src/MeshRenderer.cpp
-		include/MeshRenderer.h
 )
 
 add_custom_target(CopyAssets

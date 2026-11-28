@@ -54,6 +54,12 @@ void Engine::Run()
 		}
 	}
 
+	Model* plane{ new Model("assets/models/plane.obj") };
+	Entity* entity{ m_scene.CreateEntity("plane_")};
+	Transform& transform{ *entity->AddComponent<Transform>()};
+	transform.SetScale(Vector3(10.0f));
+	entity->AddComponent<MeshRenderer>(plane);
+
 	m_scene.Initialise();
 
 	while (!glfwWindowShouldClose(m_window.GetWindow()))
@@ -76,6 +82,9 @@ void Engine::Run()
 
 	delete backpack;
 	backpack = nullptr;
+
+	delete plane;
+	plane = nullptr;
 }
 
 void Engine::ProcessInput(const float deltaTime)

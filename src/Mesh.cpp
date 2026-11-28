@@ -28,6 +28,11 @@ Mesh::~Mesh()
 
 void Mesh::Draw(const Shader& shader) const
 {
+	glActiveTexture(GL_TEXTURE0);
+	glBindTexture(GL_TEXTURE_2D, 0);
+
+	shader.SetBool("hasTexture", !m_textures.empty());
+
 	unsigned int diffuseIndex{ 1 };
 	unsigned int specularIndex{ 1 };
 
@@ -54,8 +59,6 @@ void Mesh::Draw(const Shader& shader) const
 	glBindVertexArray(m_VAO);
 	glDrawElements(GL_TRIANGLES, m_indices.size(), GL_UNSIGNED_INT, 0);
 	glBindVertexArray(0);
-
-	glActiveTexture(GL_TEXTURE0);
 }
 
 void Mesh::SetupMesh()

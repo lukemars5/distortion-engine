@@ -35,6 +35,9 @@ uniform Material material;
 uniform DirectionalLight directionalLight;
 //uniform PointLight pointLights[POINT_LIGHTS];
 uniform vec3 viewPosition;
+uniform bool hasTexture;
+
+vec3 objectColor = vec3(1.0, 1.0, 1.0);
 
 vec3 CalcDirectionalLight(DirectionalLight light, vec3 normal, vec3 viewDirection);
 vec3 CalcPointLight(PointLight light, vec3 normal, vec3 fragPosition, vec3 viewDirection);
@@ -63,9 +66,18 @@ vec3 CalcDirectionalLight(DirectionalLight light, vec3 normal, vec3 viewDirectio
     vec3 reflectDirection = reflect(-lightDirection, normal);
     float spec = pow(max(dot(viewDirection, reflectDirection), 0.0), material.shininess);
 
-    vec3 ambient = light.ambient * vec3(texture(material.diffuse, uv));
-    vec3 diffuse = light.diffuse * diff * vec3(texture(material.diffuse, uv));
-    vec3 specular = light.specular * spec * vec3(texture(material.specular, uv));
+    vec3 diffuseColor = objectColor;
+    vec3 specularColor = vec3(1.0);
+
+    if (hasTexture)
+    {
+        diffuseColor = vec3(texture(material.diffuse, uv));
+        specularColor = vec3(texture(material.specular, uv));
+    }
+
+    vec3 ambient = light.ambient * diffuseColor;
+    vec3 diffuse = light.diffuse * diff * diffuseColor;
+    vec3 specular = light.specular * spec * specularColor;
 
     return ambient + diffuse + specular;
 }
@@ -82,9 +94,18 @@ vec3 CalcPointLight(PointLight light, vec3 normal, vec3 fragPosition, vec3 viewD
     float distance = length(light.position - fragPosition);
     float attenuation = 1.0 / (light.constant + light.linear * distance + light.quadratic * (distance * distance));
 
-    vec3 ambient = light.ambient * vec3(texture(material.diffuse, uv));
-    vec3 diffuse = light.diffuse * diff * vec3(texture(material.diffuse, uv));
-    vec3 specular = light.specular * spec * vec3(texture(material.specular, uv));
+    vec3 diffuseColor = objectColor;
+    vec3 specularColor = vec3(1.0);
+
+    if (hasTexture)
+    {
+        diffuseColor = vec3(texture(material.diffuse, uv));
+        specularColor = vec3(texture(material.specular, uv));
+    }
+
+    vec3 ambient = light.ambient * diffuseColor;
+    vec3 diffuse = light.diffuse * diff * diffuseColor;
+    vec3 specular = light.specular * spec * specularColor;
 
     return ambient + (diffuse + specular) * attenuation;
 }

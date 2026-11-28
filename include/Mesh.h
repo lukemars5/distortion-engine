@@ -10,12 +10,15 @@ struct Vertex
 	Vector3 position;
 	Vector3 normal;
 	Vector2 uv;
+	Vector3 tangent;
+	Vector3 bitangent;
 };
 
 struct Texture
 {
 	unsigned int id;
 	std::string name;
+	std::string path;
 };
 
 class Mesh

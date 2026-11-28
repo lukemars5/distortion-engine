@@ -36,11 +36,11 @@ void Mesh::Draw(const Shader& shader) const
 		glBindTexture(GL_TEXTURE_2D, m_textures[i].id);
 	}
 
-	glActiveTexture(GL_TEXTURE0);
-
 	glBindVertexArray(m_VAO);
 	glDrawElements(GL_TRIANGLES, m_indices.size(), GL_UNSIGNED_INT, 0);
 	glBindVertexArray(0);
+
+	glActiveTexture(GL_TEXTURE0);
 }
 
 void Mesh::SetupMesh()

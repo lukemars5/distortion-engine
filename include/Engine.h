@@ -1,8 +1,8 @@
 #pragma once
 
 #include "Camera.h"
-#include "Entity.h"
 #include "Renderer.h"
+#include "Scene.h"
 #include "Window.h"
 
 class Engine
@@ -20,11 +20,10 @@ private:
 	Window m_window;
 	Camera m_camera;
 	Renderer m_renderer;
+	Scene m_scene;
 
 	float m_lastFrame{};
 	float m_lastX{ kScreenWidth / 2.0f };
 	float m_lastY{ kScreenHeight / 2.0f };
 	bool m_firstMouse{ true };
-
-	Entity* m_entity{ nullptr };
 };

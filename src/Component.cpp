@@ -2,7 +2,7 @@
 
 void Component::Initialise() {}
 void Component::Update(float deltaTime) {}
-void Component::Render() {}
+void Component::Render(Renderer&) {}
 
 void Component::SetOwner(Entity* entity)
 {

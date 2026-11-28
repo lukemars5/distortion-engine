@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Camera.h"
+#include "Entity.h"
 #include "Renderer.h"
 #include "Window.h"
 
@@ -24,4 +25,6 @@ private:
 	float m_lastX{ kScreenWidth / 2.0f };
 	float m_lastY{ kScreenHeight / 2.0f };
 	bool m_firstMouse{ true };
+
+	Entity* m_entity{ nullptr };
 };

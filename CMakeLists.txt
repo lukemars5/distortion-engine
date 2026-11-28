@@ -57,6 +57,8 @@ add_executable(distortion-engine
 		include/Entity.h
 		src/Transform.cpp
 		include/Transform.h
+		src/MeshRenderer.cpp
+		include/MeshRenderer.h
 )
 
 add_custom_target(CopyAssets

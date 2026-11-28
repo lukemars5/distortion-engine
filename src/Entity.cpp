@@ -25,13 +25,13 @@ void Entity::Update(float deltaTime)
 	}
 }
 
-void Entity::Render()
+void Entity::Render(Renderer& renderer)
 {
 	if (!m_isActive) return;
 
 	for (std::unique_ptr<Component>& component : m_components)
 	{
-		component->Render();
+		component->Render(renderer);
 	}
 }
 

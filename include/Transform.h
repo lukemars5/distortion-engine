@@ -15,9 +15,13 @@ public:
 	Vector3 GetPosition() const;
 	Quaternion GetRotation() const;
 	Vector3 GetScale() const;
+	Matrix4 GetTransformMatrix() const;
 
 private:
 	Vector3 m_position{ Vector3(0.0f) };
 	Quaternion m_rotation{ Quaternion(1.0f, 0.0f, 0.0f, 0.0f) };
-	Vector3 m_scale{ Vector3(0.0f) };
+	Vector3 m_scale{ Vector3(1.0f) };
+
+	mutable Matrix4 m_transformMatrix{ Matrix4(1.0f) };
+	mutable bool m_transformDirty{ true };
 };

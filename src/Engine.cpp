@@ -5,6 +5,7 @@
 #include <glad/gl.h>
 
 #include "Constants.h"
+#include "Transform.h"
 
 Engine::Engine() : m_window(kScreenWidth, kScreenHeight, "OpenGL 3.3")
 {
@@ -22,6 +23,12 @@ void Engine::Run()
 
 	m_renderer.Initialise(kScreenWidth, kScreenHeight);
 
+	m_entity = new Entity("backpack");
+	Model* backpack{ new Model("assets/models/backpack.obj") };
+	m_entity->AddComponent<MeshRenderer>(backpack);
+	m_entity->AddComponent<Transform>();
+	m_entity->Initialise();
+
 	while (!glfwWindowShouldClose(m_window.GetWindow()))
 	{
 		const float currentFrame{ static_cast<float>(glfwGetTime()) };
@@ -29,13 +36,22 @@ void Engine::Run()
 		m_lastFrame = currentFrame;
 
 		ProcessInput(deltaTime);
+		m_entity->Update(deltaTime);
 
 		m_renderer.Clear();
-		m_renderer.Render(m_camera, static_cast<float>(kScreenWidth / kScreenHeight));
+
+		m_renderer.Render(m_camera, static_cast<float>(kScreenWidth) / static_cast<float>(kScreenHeight));
+		m_entity->Render(m_renderer);
 
 		m_window.SwapBuffers();
 		glfwPollEvents();
 	}
+
+	delete backpack;
+	backpack = nullptr;
+
+	delete m_entity;
+	m_entity = nullptr;
 }
 
 void Engine::ProcessInput(const float deltaTime)

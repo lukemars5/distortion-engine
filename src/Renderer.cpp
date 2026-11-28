@@ -12,12 +12,6 @@
 #include "Model.h"
 #include "Shader.h"
 
-Renderer::~Renderer()
-{
-	delete m_model;
-	m_model = nullptr;
-}
-
 void Renderer::Initialise(const int width, const int height)
 {
 	glViewport(0, 0, width, height);
@@ -38,7 +32,6 @@ void Renderer::Initialise(const int width, const int height)
 	}
 
 	m_shader.Use();
-	m_model = new Model("assets/models/backpack.obj");
 }
 
 void Renderer::Clear()
@@ -65,6 +58,10 @@ void Renderer::Render(const Camera& camera, const float aspectRatio)
 	modelMatrix = glm::translate(modelMatrix, Vector3(0.0f));
 	modelMatrix = glm::scale(modelMatrix, Vector3(1.0f));
 	m_shader.SetMatrix4("model", modelMatrix);
+}
 
-	m_model->Draw(m_shader);
+void Renderer::DrawModel(const Model& model, const Matrix4& transform) const
+{
+	m_shader.SetMatrix4("model", transform);
+	model.Draw(m_shader);
 }

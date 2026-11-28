@@ -6,7 +6,6 @@
 
 #include "Component.h"
 
-
 class Entity
 {
 public:
@@ -23,7 +22,7 @@ public:
 
 	void Initialise();
 	void Update(float deltaTime);
-	void Render();
+	void Render(Renderer& renderer);
 
 	const std::string& GetName() const;
 	bool IsActive() const;

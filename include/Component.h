@@ -1,5 +1,6 @@
 #pragma once
 
+class Renderer;
 class Entity;
 
 class Component
@@ -9,7 +10,7 @@ public:
 
 	virtual void Initialise();
 	virtual void Update(float deltaTime);
-	virtual void Render();
+	virtual void Render(Renderer&);
 
 	void SetOwner(Entity* entity);
 	Entity* GetOwner() const;

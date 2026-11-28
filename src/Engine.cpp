@@ -40,7 +40,7 @@ void Engine::Run()
 
 		m_renderer.Clear();
 
-		m_renderer.Render(m_camera, static_cast<float>(kScreenWidth) / static_cast<float>(kScreenHeight));
+		m_renderer.BeginScene(m_camera, static_cast<float>(kScreenWidth) / static_cast<float>(kScreenHeight));
 		m_entity->Render(m_renderer);
 
 		m_window.SwapBuffers();

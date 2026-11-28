@@ -11,7 +11,7 @@ public:
 	static void Clear();
 
 	void Initialise(int width, int height);
-	void Render(const Camera& camera, float aspectRatio);
+	void BeginScene(const Camera& camera, float aspectRatio);
 
 	void DrawModel(const Model& model, const Matrix4& transform) const;
 

@@ -33,6 +33,8 @@ ModelAsset ModelLoader::Load(const std::string& path)
 	}
 
 	model.rootNode = ProcessNode(scene->mRootNode);
+
+	return model;
 }
 
 ModelNode ModelLoader::ProcessNode(const aiNode* node)

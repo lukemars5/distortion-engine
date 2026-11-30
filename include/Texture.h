@@ -17,6 +17,8 @@ public:
 	void Bind(unsigned int slot = 0) const;
 	static void Unbind();
 
+	unsigned int GetID() const;
+
 private:
 	unsigned int m_id{};
 	int m_width{};

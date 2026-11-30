@@ -11,12 +11,8 @@ Mesh::Mesh(const std::vector<Vertex>& vertices, const std::vector<unsigned int>&
 	SetupMesh();
 }
 
-Mesh::Mesh(const MeshData& meshData, const std::vector<Texture>& textures)
+Mesh::Mesh(const MeshData& meshData, const std::vector<Texture>& textures) : m_vertices(meshData.vertices), m_indices(meshData.indices), m_textures(textures)
 {
-	m_vertices = meshData.vertices;
-	m_indices = meshData.indices;
-	m_textures = textures;
-
 	SetupMesh();
 }
 

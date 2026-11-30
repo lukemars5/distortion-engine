@@ -10,16 +10,12 @@
 class Model
 {
 public:
-	explicit Model(const std::string& path);
+	explicit Model(const ModelAsset& asset);
 
 	void Draw(const Shader& shader) const;
 
 private:
 	static unsigned int LoadTextureFromFile(const std::string& path, const std::string& directory);
-
-	void LoadModel(const std::string& path);
-	void ProcessNode(aiNode* node, const aiScene* scene);
-	Mesh ProcessMesh(aiMesh* mesh, const aiScene* scene);
 	std::vector<Texture> LoadMaterialTextures(const aiMaterial* material, aiTextureType textureType, const std::string& name);
 
 	std::vector<Mesh> m_meshes;

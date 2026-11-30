@@ -26,39 +26,39 @@ void Engine::Run()
 
 	m_renderer.Initialise(kScreenWidth, kScreenHeight);
 
-	Model* backpack{ new Model("assets/models/backpack.obj") };
-	constexpr int rows{ 5 };
-	constexpr int columns{ 5 };
-	constexpr float spacing{ 5.0f };
-
-	std::random_device rd;
-	std::mt19937 gen(rd());
-	std::uniform_real_distribution<float> rotationDistribution(0.0f, 360.0f);
-
-	for (int i = 0; i < rows; ++i)
-	{
-		for (int j = 0; j < columns; ++j)
-		{
-			const float x{ j * spacing - (columns * spacing) / 2.0f };
-			const float y{ i * spacing - (rows * spacing) / 2.0f };
-
-			Entity* entity{ m_scene.CreateEntity("backpack_" + std::to_string(i) + "_" + std::to_string(j)) };
-
-			Transform& transform{ *entity->AddComponent<Transform>()};
-			transform.SetPosition(Vector3(x, y, -15.0f));
-
-			Vector3 rotationAngles{ Vector3(glm::radians(rotationDistribution(gen)), glm::radians(rotationDistribution(gen)), glm::radians(rotationDistribution(gen))) };
-			transform.SetRotation(Quaternion(rotationAngles));
-
-			entity->AddComponent<MeshRenderer>(backpack);
-		}
-	}
-
-	Model* plane{ new Model("assets/models/plane.obj") };
-	Entity* entity{ m_scene.CreateEntity("plane_")};
-	Transform& transform{ *entity->AddComponent<Transform>()};
-	transform.SetScale(Vector3(10.0f));
-	entity->AddComponent<MeshRenderer>(plane);
+	// Model* backpack{ new Model("assets/models/backpack.obj") };
+	// constexpr int rows{ 5 };
+	// constexpr int columns{ 5 };
+	// constexpr float spacing{ 5.0f };
+	//
+	// std::random_device rd;
+	// std::mt19937 gen(rd());
+	// std::uniform_real_distribution<float> rotationDistribution(0.0f, 360.0f);
+	//
+	// for (int i = 0; i < rows; ++i)
+	// {
+	// 	for (int j = 0; j < columns; ++j)
+	// 	{
+	// 		const float x{ j * spacing - (columns * spacing) / 2.0f };
+	// 		const float y{ i * spacing - (rows * spacing) / 2.0f };
+	//
+	// 		Entity* entity{ m_scene.CreateEntity("backpack_" + std::to_string(i) + "_" + std::to_string(j)) };
+	//
+	// 		Transform& transform{ *entity->AddComponent<Transform>()};
+	// 		transform.SetPosition(Vector3(x, y, -15.0f));
+	//
+	// 		Vector3 rotationAngles{ Vector3(glm::radians(rotationDistribution(gen)), glm::radians(rotationDistribution(gen)), glm::radians(rotationDistribution(gen))) };
+	// 		transform.SetRotation(Quaternion(rotationAngles));
+	//
+	// 		entity->AddComponent<MeshRenderer>(backpack);
+	// 	}
+	// }
+	//
+	// Model* plane{ new Model("assets/models/plane.obj") };
+	// Entity* entity{ m_scene.CreateEntity("plane_")};
+	// Transform& transform{ *entity->AddComponent<Transform>()};
+	// transform.SetScale(Vector3(10.0f));
+	// entity->AddComponent<MeshRenderer>(plane);
 
 	m_scene.Initialise();
 
@@ -80,11 +80,11 @@ void Engine::Run()
 		glfwPollEvents();
 	}
 
-	delete backpack;
-	backpack = nullptr;
-
-	delete plane;
-	plane = nullptr;
+	// delete backpack;
+	// backpack = nullptr;
+	//
+	// delete plane;
+	// plane = nullptr;
 }
 
 void Engine::ProcessInput(const float deltaTime)

@@ -32,9 +32,28 @@ ModelAsset ModelLoader::Load(const std::string& path)
 		model.meshes.emplace_back(ProcessMesh(scene->mMeshes[i]));
 	}
 
+	model.materials.reserve(scene->mNumMaterials);
+
+	for (unsigned int i = 0; i < scene->mNumMaterials; ++i)
+	{
+		model.materials.emplace_back(ProcessMaterial(scene->mMaterials[i]));
+	}
+
 	model.rootNode = ProcessNode(scene->mRootNode);
 
 	return model;
+}
+
+MaterialAsset ModelLoader::ProcessMaterial(const aiMaterial* material)
+{
+	MaterialAsset materialAsset;
+
+	aiString name;
+	material->Get(AI_MATKEY_NAME, name);
+
+	materialAsset.name = name.C_Str();
+
+	return materialAsset;
 }
 
 ModelNode ModelLoader::ProcessNode(const aiNode* node)

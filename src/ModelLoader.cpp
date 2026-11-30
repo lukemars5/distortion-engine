@@ -1,5 +1,6 @@
 #include "ModelLoader.h"
 
+#include <filesystem>
 #include <iostream>
 
 #include <assimp/Importer.hpp>
@@ -23,6 +24,8 @@ ModelAsset ModelLoader::Load(const std::string& path)
 		throw std::runtime_error("ERROR::ASSIMP::" + std::string(importer.GetErrorString()));
 	}
 
+	const std::filesystem::path modelDirectory = std::filesystem::path(path).parent_path();
+
 	ModelAsset model;
 
 	model.meshes.reserve(scene->mNumMeshes);
@@ -36,7 +39,15 @@ ModelAsset ModelLoader::Load(const std::string& path)
 
 	for (unsigned int i = 0; i < scene->mNumMaterials; ++i)
 	{
-		model.materials.emplace_back(ProcessMaterial(scene->mMaterials[i]));
+		model.materials.emplace_back(ProcessMaterial(scene->mMaterials[i], modelDirectory));
+	}
+
+	for (const MeshData& mesh : model.meshes)
+	{
+		if (mesh.materialIndex >= model.materials.size())
+		{
+			throw std::runtime_error("Mesh references an invalid material index");
+		}
 	}
 
 	model.rootNode = ProcessNode(scene->mRootNode);
@@ -44,7 +55,7 @@ ModelAsset ModelLoader::Load(const std::string& path)
 	return model;
 }
 
-MaterialAsset ModelLoader::ProcessMaterial(const aiMaterial* material)
+MaterialAsset ModelLoader::ProcessMaterial(const aiMaterial* material, const std::filesystem::path& modelDirectory)
 {
 	MaterialAsset materialAsset;
 
@@ -62,7 +73,15 @@ MaterialAsset ModelLoader::ProcessMaterial(const aiMaterial* material)
 
 			MaterialTextureReference textureReference;
 			textureReference.name = textureName;
-			textureReference.path = texturePath.C_Str();
+
+			std::filesystem::path resolvedPath(texturePath.C_Str());
+
+			if (resolvedPath.is_relative())
+			{
+				resolvedPath = modelDirectory / resolvedPath;
+			}
+
+			textureReference.path = resolvedPath.lexically_normal().string();
 
 			materialAsset.textures.emplace_back(textureReference);
 		}

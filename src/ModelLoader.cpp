@@ -53,6 +53,25 @@ MaterialAsset ModelLoader::ProcessMaterial(const aiMaterial* material)
 
 	materialAsset.name = name.C_Str();
 
+	auto loadTextures = [&](const aiTextureType type, const std::string& textureName)
+	{
+		for (unsigned int i = 0; i < material->GetTextureCount(type); ++i)
+		{
+			aiString texturePath;
+			material->GetTexture(type, i, &texturePath);
+
+			MaterialTextureReference textureReference;
+			textureReference.name = textureName;
+			textureReference.path = texturePath.C_Str();
+
+			materialAsset.textures.emplace_back(textureReference);
+		}
+	};
+
+	loadTextures(aiTextureType_DIFFUSE, "diffuse");
+	loadTextures(aiTextureType_SPECULAR, "specular");
+	loadTextures(aiTextureType_NORMALS, "normal");
+
 	return materialAsset;
 }
 

@@ -19,6 +19,15 @@ struct MeshData
 	unsigned int materialIndex{};
 };
 
+struct ModelNode
+{
+	std::string name;
+	Matrix4 localTransform{ Matrix4(1.0f) };
+
+	std::vector<unsigned int> meshIndices;
+	std::vector<ModelNode> children;
+};
+
 struct ModelAsset
 {
 	std::vector<MeshData> meshes;

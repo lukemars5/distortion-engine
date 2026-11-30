@@ -31,4 +31,5 @@ struct ModelNode
 struct ModelAsset
 {
 	std::vector<MeshData> meshes;
+	ModelNode rootNode;
 };

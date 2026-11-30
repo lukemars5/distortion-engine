@@ -2,7 +2,8 @@
 
 #include <stdexcept>
 
-#include "stb_image.h"
+#define STB_IMAGE_IMPLEMENTATION
+#include <stb_image.h>
 
 TextureAsset TextureLoader::Load(const std::string& path)
 {

@@ -28,7 +28,7 @@ void Engine::Run()
 	m_renderer.Initialise(kScreenWidth, kScreenHeight);
 
 	ModelLoader loader;
-	const ModelAsset asset{ loader.Load("assets/models/backpack.obj") };
+	ModelAsset asset{ loader.Load("assets/models/backpack.obj") };
 	Model* backpack = new Model(asset);
 
 	constexpr int rows{ 5 };
@@ -58,11 +58,13 @@ void Engine::Run()
 		}
 	}
 
-	// Model* plane{ new Model("assets/models/plane.obj") };
-	// Entity* entity{ m_scene.CreateEntity("plane_")};
-	// Transform& transform{ *entity->AddComponent<Transform>()};
-	// transform.SetScale(Vector3(10.0f));
-	// entity->AddComponent<MeshRenderer>(plane);
+	asset = loader.Load("assets/models/glock.fbx");
+	Model* gun{ new Model(asset) };
+	Entity* entity{ m_scene.CreateEntity("gun_")};
+	Transform& transform{ *entity->AddComponent<Transform>()};
+	transform.SetPosition(Vector3(-10.0f, 0.0f, 0.0f));
+	transform.SetScale(Vector3(10.0f));
+	entity->AddComponent<MeshRenderer>(gun);
 
 	m_scene.Initialise();
 
@@ -87,8 +89,8 @@ void Engine::Run()
 	delete backpack;
 	backpack = nullptr;
 
-	// delete plane;
-	// plane = nullptr;
+	delete gun;
+	gun = nullptr;
 }
 
 void Engine::ProcessInput(const float deltaTime)

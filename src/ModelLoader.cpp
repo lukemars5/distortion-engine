@@ -60,9 +60,9 @@ ModelAsset ModelLoader::Load(const std::string& path)
 
 void ModelLoader::LoadMaterialTextures(ModelAsset& model)
 {
-	for (const MaterialAsset& material : model.materials)
+	for (MaterialAsset& material : model.materials)
 	{
-		for (const MaterialTextureReference& reference : material.textures)
+		for (MaterialTextureReference& reference : material.textures)
 		{
 			const auto existing = std::ranges::find_if(model.textures,
 				[&](const TextureAsset& texture)
@@ -72,10 +72,18 @@ void ModelLoader::LoadMaterialTextures(ModelAsset& model)
 
 			if (existing != model.textures.end())
 			{
+				reference.textureIndex = static_cast<unsigned int>(std::distance(model.textures.begin(), existing));
 				continue;
 			}
 
+			reference.textureIndex = static_cast<unsigned int>(model.textures.size());
+
 			model.textures.emplace_back(TextureLoader::Load(reference.path));
+
+			if (reference.textureIndex >= model.textures.size())
+			{
+				throw std::runtime_error("Material references an invalid texture index: " + reference.path);
+			}
 		}
 	}
 }

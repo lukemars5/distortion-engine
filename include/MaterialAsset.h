@@ -6,6 +6,8 @@ struct MaterialTextureReference
 {
 	std::string name;
 	std::string path;
+
+	unsigned int textureIndex{};
 };
 
 struct MaterialAsset

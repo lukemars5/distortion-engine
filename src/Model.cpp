@@ -6,7 +6,6 @@
 #define STB_IMAGE_IMPLEMENTATION
 #include <stb_image.h>
 #include <assimp/Importer.hpp>
-#include <assimp/postprocess.h>
 #include <glad/gl.h>
 
 Model::Model(const ModelAsset& asset)
@@ -17,11 +16,24 @@ Model::Model(const ModelAsset& asset)
 	}
 }
 
-void Model::Draw(const Shader& shader) const
+void Model::Draw(const Shader& shader, const Matrix4& transform) const
 {
-	for (int i = 0; i < m_meshes.size(); ++i)
+	DrawNode(m_rootNode, transform, shader);
+}
+
+void Model::DrawNode(const ModelNode& node, const Matrix4& parentTransform, const Shader& shader) const
+{
+	const Matrix4 nodeTransform{ parentTransform * node.localTransform };
+
+	for (unsigned int i = 0; i < m_meshes.size(); ++i)
 	{
+		shader.SetMatrix4("model", nodeTransform);
 		m_meshes[i].Draw(shader);
+	}
+
+	for (unsigned int i = 0; i < node.children.size(); ++i)
+	{
+		DrawNode(node.children[i], nodeTransform, shader);
 	}
 }
 

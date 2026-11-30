@@ -56,6 +56,5 @@ void Renderer::BeginScene(const Camera& camera, const float aspectRatio)
 
 void Renderer::DrawModel(const Model& model, const Matrix4& transform) const
 {
-	m_shader.SetMatrix4("model", transform);
-	model.Draw(m_shader);
+	model.Draw(m_shader, transform);
 }

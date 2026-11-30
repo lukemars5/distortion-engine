@@ -35,6 +35,47 @@ ModelAsset ModelLoader::Load(const std::string& path)
 	model.rootNode = ProcessNode(scene->mRootNode);
 }
 
+ModelNode ModelLoader::ProcessNode(const aiNode* node)
+{
+	ModelNode modelNode;
+
+	modelNode.name = node->mName.C_Str();
+
+	const aiMatrix4x4& transform{ node->mTransformation };
+
+	modelNode.localTransform[0][0] = transform.a1;
+	modelNode.localTransform[1][0] = transform.a2;
+	modelNode.localTransform[2][0] = transform.a3;
+	modelNode.localTransform[3][0] = transform.a4;
+
+	modelNode.localTransform[0][1] = transform.b1;
+	modelNode.localTransform[1][1] = transform.b2;
+	modelNode.localTransform[2][1] = transform.b3;
+	modelNode.localTransform[3][1] = transform.b4;
+
+	modelNode.localTransform[0][2] = transform.c1;
+	modelNode.localTransform[1][2] = transform.c2;
+	modelNode.localTransform[2][2] = transform.c3;
+	modelNode.localTransform[3][2] = transform.c4;
+
+	modelNode.localTransform[0][3] = transform.d1;
+	modelNode.localTransform[1][3] = transform.d2;
+	modelNode.localTransform[2][3] = transform.d3;
+	modelNode.localTransform[3][3] = transform.d4;
+
+	for (unsigned int i = 0; i < node->mNumMeshes; ++i)
+	{
+		modelNode.meshIndices.emplace_back(node->mMeshes[i]);
+	}
+
+	for (unsigned int i = 0; i < node->mNumChildren; ++i)
+	{
+		modelNode.children.emplace_back(ProcessNode(node->mChildren[i]));
+	}
+
+	return modelNode;
+}
+
 MeshData ModelLoader::ProcessMesh(const aiMesh* mesh)
 {
 	MeshData meshData;

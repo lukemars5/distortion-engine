@@ -10,6 +10,8 @@
 
 Model::Model(const ModelAsset& asset)
 {
+	m_rootNode = asset.rootNode;
+
 	for (const MeshData& meshData : asset.meshes)
 	{
 		m_meshes.emplace_back(meshData, std::vector<Texture>{});
@@ -24,16 +26,19 @@ void Model::Draw(const Shader& shader, const Matrix4& transform) const
 void Model::DrawNode(const ModelNode& node, const Matrix4& parentTransform, const Shader& shader) const
 {
 	const Matrix4 nodeTransform{ parentTransform * node.localTransform };
+	shader.SetMatrix4("model", nodeTransform);
 
-	for (unsigned int i = 0; i < m_meshes.size(); ++i)
+	for (const unsigned int meshIndex : node.meshIndices)
 	{
-		shader.SetMatrix4("model", nodeTransform);
-		m_meshes[i].Draw(shader);
+		if (meshIndex < m_meshes.size())
+		{
+			m_meshes[meshIndex].Draw(shader);
+		}
 	}
 
-	for (unsigned int i = 0; i < node.children.size(); ++i)
+	for (const ModelNode& child : node.children)
 	{
-		DrawNode(node.children[i], nodeTransform, shader);
+		DrawNode(child, nodeTransform, shader);
 	}
 }
 

@@ -1,10 +1,11 @@
 #include "ModelLoader.h"
 
 #include <filesystem>
-#include <iostream>
 
 #include <assimp/Importer.hpp>
 #include <assimp/postprocess.h>
+
+#include "TextureLoader.h"
 
 ModelAsset ModelLoader::Load(const std::string& path)
 {
@@ -50,9 +51,33 @@ ModelAsset ModelLoader::Load(const std::string& path)
 		}
 	}
 
+	LoadMaterialTextures(model);
+
 	model.rootNode = ProcessNode(scene->mRootNode);
 
 	return model;
+}
+
+void ModelLoader::LoadMaterialTextures(ModelAsset& model)
+{
+	for (const MaterialAsset& material : model.materials)
+	{
+		for (const MaterialTextureReference& reference : material.textures)
+		{
+			const auto existing = std::ranges::find_if(model.textures,
+				[&](const TextureAsset& texture)
+				{
+					return texture.path == reference.path;
+				});
+
+			if (existing != model.textures.end())
+			{
+				continue;
+			}
+
+			model.textures.emplace_back(TextureLoader::Load(reference.path));
+		}
+	}
 }
 
 MaterialAsset ModelLoader::ProcessMaterial(const aiMaterial* material, const std::filesystem::path& modelDirectory)

@@ -2,6 +2,7 @@
 
 #include "MaterialAsset.h"
 #include "Maths.h"
+#include "TextureAsset.h"
 
 struct Vertex
 {
@@ -33,6 +34,7 @@ struct ModelAsset
 {
 	std::vector<MeshData> meshes;
 	std::vector<MaterialAsset> materials;
-	
+	std::vector<TextureAsset> textures;
+
 	ModelNode rootNode;
 };

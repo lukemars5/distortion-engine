@@ -11,6 +11,7 @@ public:
 	ModelAsset Load(const std::string& path);
 
 private:
+	void LoadMaterialTextures(ModelAsset& model);
 	MaterialAsset ProcessMaterial(const aiMaterial* material, const std::filesystem::path& modelDirectory);
 
 	ModelNode ProcessNode(const aiNode* node);

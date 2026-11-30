@@ -11,6 +11,15 @@ Mesh::Mesh(const std::vector<Vertex>& vertices, const std::vector<unsigned int>&
 	SetupMesh();
 }
 
+Mesh::Mesh(const MeshData& meshData, const std::vector<Texture>& textures)
+{
+	m_vertices = meshData.vertices;
+	m_indices = meshData.indices;
+	m_textures = textures;
+
+	SetupMesh();
+}
+
 Mesh::Mesh(Mesh&& other) noexcept :
 	m_vertices(std::move(other.m_vertices)),
 	m_indices(std::move(other.m_indices)),

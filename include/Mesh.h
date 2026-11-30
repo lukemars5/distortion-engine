@@ -3,17 +3,8 @@
 #include <string>
 #include <vector>
 
-#include "Maths.h"
+#include "ModelAsset.h"
 #include "Shader.h"
-
-struct Vertex
-{
-	Vector3 position;
-	Vector3 normal;
-	Vector2 uv;
-	Vector3 tangent;
-	Vector3 bitangent;
-};
 
 struct Texture
 {
@@ -29,6 +20,7 @@ public:
 	Mesh(const Mesh&) = delete;
 	Mesh(Mesh&& other) noexcept;
 	Mesh(const std::vector<Vertex>& vertices, const std::vector<unsigned int>& indices, const std::vector<Texture>& textures);
+	Mesh(const MeshData& meshData, const std::vector<Texture>& textures);
 
 	Mesh& operator=(const Mesh&) = delete;
 	

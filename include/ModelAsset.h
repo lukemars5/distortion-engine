@@ -1,5 +1,6 @@
 #pragma once
 
+#include "MaterialAsset.h"
 #include "Maths.h"
 
 struct Vertex
@@ -31,5 +32,7 @@ struct ModelNode
 struct ModelAsset
 {
 	std::vector<MeshData> meshes;
+	std::vector<MaterialAsset> materials;
+	
 	ModelNode rootNode;
 };

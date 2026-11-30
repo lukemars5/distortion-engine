@@ -14,7 +14,7 @@ Model::Model(const ModelAsset& asset)
 
 	for (const MeshData& meshData : asset.meshes)
 	{
-		m_meshes.emplace_back(meshData, std::vector<Texture>{});
+		m_meshes.emplace_back(meshData, std::vector<TextureReference>{});
 	}
 }
 
@@ -96,9 +96,9 @@ unsigned int Model::LoadTextureFromFile(const std::string& path, const std::stri
 	return id;
 }
 
-std::vector<Texture> Model::LoadMaterialTextures(const aiMaterial* material, const aiTextureType textureType, const std::string& name)
+std::vector<TextureReference> Model::LoadMaterialTextures(const aiMaterial* material, const aiTextureType textureType, const std::string& name)
 {
-	std::vector<Texture> textures;
+	std::vector<TextureReference> textures;
 
 	for (unsigned int i = 0; i < material->GetTextureCount(textureType); i++)
 	{
@@ -118,7 +118,7 @@ std::vector<Texture> Model::LoadMaterialTextures(const aiMaterial* material, con
 
 		if (!shouldSkip)
 		{
-			Texture texture;
+			TextureReference texture;
 			texture.id = LoadTextureFromFile(string.C_Str(), m_directory);
 			texture.name = name;
 			texture.path = string.C_Str();

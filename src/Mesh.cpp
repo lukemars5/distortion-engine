@@ -2,7 +2,7 @@
 
 #include <glad/gl.h>
 
-Mesh::Mesh(const std::vector<Vertex>& vertices, const std::vector<unsigned int>& indices, const std::vector<Texture>& textures)
+Mesh::Mesh(const std::vector<Vertex>& vertices, const std::vector<unsigned int>& indices, const std::vector<TextureReference>& textures)
 {
 	m_vertices = vertices;
 	m_indices = indices;
@@ -11,7 +11,7 @@ Mesh::Mesh(const std::vector<Vertex>& vertices, const std::vector<unsigned int>&
 	SetupMesh();
 }
 
-Mesh::Mesh(const MeshData& meshData, const std::vector<Texture>& textures) : m_vertices(meshData.vertices), m_indices(meshData.indices), m_textures(textures)
+Mesh::Mesh(const MeshData& meshData, const std::vector<TextureReference>& textures) : m_vertices(meshData.vertices), m_indices(meshData.indices), m_textures(textures)
 {
 	SetupMesh();
 }

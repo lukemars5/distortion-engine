@@ -18,10 +18,10 @@ private:
 	void DrawNode(const ModelNode& node, const Matrix4& parentTransform, const Shader& shader) const;
 
 	static unsigned int LoadTextureFromFile(const std::string& path, const std::string& directory);
-	std::vector<Texture> LoadMaterialTextures(const aiMaterial* material, aiTextureType textureType, const std::string& name);
+	std::vector<TextureReference> LoadMaterialTextures(const aiMaterial* material, aiTextureType textureType, const std::string& name);
 
 	std::vector<Mesh> m_meshes;
-	std::vector<Texture> m_loadedTextures;
+	std::vector<TextureReference> m_loadedTextures;
 	std::string m_directory;
 	ModelNode m_rootNode;
 };

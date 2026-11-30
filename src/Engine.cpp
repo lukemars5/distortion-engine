@@ -63,7 +63,7 @@ void Engine::Run()
 	Entity* entity{ m_scene.CreateEntity("gun_")};
 	Transform& transform{ *entity->AddComponent<Transform>()};
 	transform.SetPosition(Vector3(-10.0f, 0.0f, 0.0f));
-	transform.SetScale(Vector3(10.0f));
+	transform.SetScale(Vector3(0.1f));
 	entity->AddComponent<MeshRenderer>(gun);
 
 	m_scene.Initialise();

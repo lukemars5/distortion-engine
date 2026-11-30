@@ -5,14 +5,17 @@
 class Texture
 {
 public:
+	explicit Texture(const TextureAsset& asset);
+	Texture(Texture&& other) noexcept;
+	Texture& operator=(Texture&& other) noexcept;
+
 	Texture(const Texture&) = delete;
 	Texture& operator=(const Texture&) = delete;
-	explicit Texture(const TextureAsset& asset);
 
 	~Texture();
 
 	void Bind(unsigned int slot = 0) const;
-	void Unbind() const;
+	static void Unbind();
 
 private:
 	unsigned int m_id{};

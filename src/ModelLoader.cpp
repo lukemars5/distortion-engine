@@ -73,12 +73,12 @@ void ModelLoader::LoadMaterialTextures(ModelAsset& model)
 			if (existing != model.textures.end())
 			{
 				reference.textureIndex = static_cast<unsigned int>(std::distance(model.textures.begin(), existing));
-				continue;
 			}
-
-			reference.textureIndex = static_cast<unsigned int>(model.textures.size());
-
-			model.textures.emplace_back(TextureLoader::Load(reference.path));
+			else
+			{
+				reference.textureIndex = static_cast<unsigned int>(model.textures.size());
+				model.textures.emplace_back(TextureLoader::Load(reference.path));
+			}
 
 			if (reference.textureIndex >= model.textures.size())
 			{

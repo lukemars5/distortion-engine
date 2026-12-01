@@ -33,22 +33,22 @@ set(ASSIMP_INSTALL OFF CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(assimp)
 
 add_executable(distortion-engine
-		src/main.cpp
-		src/Window.cpp
-		src/Engine.cpp
-		src/Renderer.cpp
-		src/Shader.cpp
-		src/Camera.cpp
-		src/Mesh.cpp
-		src/Model.cpp
-		src/Component.cpp
-		src/Entity.cpp
-		src/Transform.cpp
-		src/MeshRenderer.cpp
-		src/Scene.cpp
-		src/ModelLoader.cpp
-		src/TextureLoader.cpp
-		src/Texture.cpp
+		src/Assets/ModelLoader.cpp
+		src/Assets/TextureLoader.cpp
+		src/Core/main.cpp
+		src/Core/Camera.cpp
+		src/Core/Engine.cpp
+		src/Core/Window.cpp
+		src/Rendering/Mesh.cpp
+		src/Rendering/MeshRenderer.cpp
+		src/Rendering/Model.cpp
+		src/Rendering/Renderer.cpp
+		src/Rendering/Shader.cpp
+		src/Rendering/Texture.cpp
+		src/Scene/Component.cpp
+		src/Scene/Entity.cpp
+		src/Scene/Scene.cpp
+		src/Scene/Transform.cpp
 )
 
 add_custom_target(CopyAssets

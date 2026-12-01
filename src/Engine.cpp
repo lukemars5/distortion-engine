@@ -28,7 +28,7 @@ void Engine::Run()
 	m_renderer.Initialise(kScreenWidth, kScreenHeight);
 
 	ModelLoader loader;
-	ModelAsset asset{ loader.Load("assets/models/backpack.obj") };
+	ModelAsset asset{ loader.Load("assets/models/backpack/backpack.obj") };
 	Model* backpack = new Model(asset);
 
 	constexpr int rows{ 5 };

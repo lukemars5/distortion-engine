@@ -24,5 +24,9 @@ private:
 
 	void LinkProgram(unsigned int vertexShader, unsigned int fragmentShader);
 
+	int GetUniformLocation(const std::string& name) const;
+
+	mutable std::unordered_map<std::string, int> m_uniformLocations;
+
 	unsigned int m_id{};
 };

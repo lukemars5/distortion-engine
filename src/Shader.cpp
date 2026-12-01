@@ -51,27 +51,27 @@ void Shader::Use()
 
 void Shader::SetBool(const std::string& name, const bool value) const
 {
-	glUniform1i(glGetUniformLocation(m_id, name.c_str()), (int)value);
+	glUniform1i(GetUniformLocation(name), static_cast<int>(value));
 }
 
 void Shader::SetInt(const std::string& name, const int value) const
 {
-	glUniform1i(glGetUniformLocation(m_id, name.c_str()), value);
+	glUniform1i(GetUniformLocation(name), value);
 }
 
 void Shader::SetFloat(const std::string& name, const float value) const
 {
-	glUniform1f(glGetUniformLocation(m_id, name.c_str()), value);
+	glUniform1f(GetUniformLocation(name), value);
 }
 
 void Shader::SetVector3(const std::string& name, const Vector3& value) const
 {
-	glUniform3f(glGetUniformLocation(m_id, name.c_str()), value.x, value.y, value.z);
+	glUniform3f(GetUniformLocation(name), value.x, value.y, value.z);
 }
 
 void Shader::SetMatrix4(const std::string& name, const Matrix4& value) const
 {
-	glUniformMatrix4fv(glGetUniformLocation(m_id, name.c_str()), 1, GL_FALSE, &value[0][0]);
+	glUniformMatrix4fv(GetUniformLocation(name), 1, GL_FALSE, &value[0][0]);
 }
 
 const char* Shader::LoadShader(const std::string& path)
@@ -131,4 +131,17 @@ void Shader::LinkProgram(const unsigned int vertexShader, const unsigned int fra
 		glDeleteProgram(m_id);
 		m_id = 0;
 	}
+}
+
+int Shader::GetUniformLocation(const std::string& name) const
+{
+	if (m_uniformLocations.contains(name))
+	{
+		return m_uniformLocations.at(name);
+	}
+
+	const int location{ glGetUniformLocation(m_id, name.c_str()) };
+
+	m_uniformLocations.emplace(name, location);
+	return location;
 }

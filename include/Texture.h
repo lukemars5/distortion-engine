@@ -6,16 +6,16 @@ class Texture
 {
 public:
 	explicit Texture(const TextureAsset& asset);
+	~Texture();
+
 	Texture(Texture&& other) noexcept;
 	Texture& operator=(Texture&& other) noexcept;
 
 	Texture(const Texture&) = delete;
 	Texture& operator=(const Texture&) = delete;
 
-	~Texture();
-
 	void Bind(unsigned int slot = 0) const;
-	static void Unbind();
+	void Unbind();
 
 	unsigned int GetID() const;
 

@@ -1,13 +1,28 @@
 #include "Model.h"
 
-#include <iostream>
-
 Model::Model(const ModelAsset& asset)
 {
 	m_rootNode = asset.rootNode;
 
+	m_textures.reserve(asset.textures.size());
+
+	for (const TextureAsset& textureAsset : asset.textures)
+	{
+		m_textures.emplace_back(textureAsset);
+	}
+
 	for (const MeshData& meshData : asset.meshes)
 	{
+		std::vector<TextureReference> textures;
+
+		const MaterialAsset& material{ asset.materials.at(meshData.materialIndex) };
+
+		for (const MaterialTextureReference& textureReference : material.textures)
+		{
+			const Texture& texture{ m_textures.at(textureReference.textureIndex) };
+			textures.push_back({texture.GetID(), textureReference.name, textureReference.path});
+		}
+
 		m_meshes.emplace_back(meshData, std::vector<TextureReference>{});
 	}
 }

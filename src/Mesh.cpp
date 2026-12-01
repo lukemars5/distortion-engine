@@ -2,16 +2,7 @@
 
 #include <glad/gl.h>
 
-Mesh::Mesh(const std::vector<Vertex>& vertices, const std::vector<unsigned int>& indices, const std::vector<TextureReference>& textures)
-{
-	m_vertices = vertices;
-	m_indices = indices;
-	m_textures = textures;
-
-	SetupMesh();
-}
-
-Mesh::Mesh(const MeshData& meshData, const std::vector<TextureReference>& textures) : m_vertices(meshData.vertices), m_indices(meshData.indices), m_textures(textures)
+Mesh::Mesh(const MeshData& meshData, const std::vector<Texture*>& textures) : m_vertices(meshData.vertices), m_indices(meshData.indices), m_textures(textures)
 {
 	SetupMesh();
 }
@@ -38,14 +29,10 @@ void Mesh::Draw(const Shader& shader) const
 
 	shader.SetBool("hasTexture", !m_textures.empty());
 
-	unsigned int diffuseIndex{ 1 };
-	unsigned int specularIndex{ 1 };
-
 	for (int i = 0; i < m_textures.size(); ++i)
 	{
-		glActiveTexture(GL_TEXTURE0 + i);
-		shader.SetInt(("material." + m_textures[i].name).c_str(), i);
-		glBindTexture(GL_TEXTURE_2D, m_textures[i].id);
+		shader.SetInt(("material." + std::string(i == 0 ? "diffuse" : "specular")).c_str(), i);
+		m_textures[i]->Bind(i);
 	}
 
 	glBindVertexArray(m_VAO);

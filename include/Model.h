@@ -1,5 +1,7 @@
 #pragma once
 
+#include <memory>
+
 #include "Mesh.h"
 #include "Shader.h"
 #include "Texture.h"
@@ -14,7 +16,7 @@ public:
 private:
 	void DrawNode(const ModelNode& node, const Matrix4& parentTransform, const Shader& shader) const;
 
-	std::vector<Texture> m_textures;
+	std::vector<std::unique_ptr<Texture>> m_textures;
 	std::vector<Mesh> m_meshes;
 	ModelNode m_rootNode;
 };

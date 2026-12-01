@@ -8,19 +8,18 @@ Model::Model(const ModelAsset& asset)
 
 	for (const TextureAsset& textureAsset : asset.textures)
 	{
-		m_textures.emplace_back(textureAsset);
+		m_textures.emplace_back(std::make_unique<Texture>(textureAsset));
 	}
 
 	for (const MeshData& meshData : asset.meshes)
 	{
-		std::vector<TextureReference> textures;
+		std::vector<Texture*> textures;
 
 		const MaterialAsset& material{ asset.materials.at(meshData.materialIndex) };
 
 		for (const MaterialTextureReference& textureReference : material.textures)
 		{
-			const Texture& texture{ m_textures.at(textureReference.textureIndex) };
-			textures.push_back({texture.GetID(), textureReference.name, textureReference.path});
+			textures.push_back(m_textures.at(textureReference.textureIndex).get());
 		}
 
 		m_meshes.emplace_back(meshData, textures);

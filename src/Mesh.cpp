@@ -44,20 +44,7 @@ void Mesh::Draw(const Shader& shader) const
 	for (int i = 0; i < m_textures.size(); ++i)
 	{
 		glActiveTexture(GL_TEXTURE0 + i);
-
-		std::string number;
-		std::string name{ m_textures[i].name };
-
-		if (name == "texture_d")
-		{
-			number = std::to_string(diffuseIndex++);
-		}
-		else if (name == "texture_s")
-		{
-			number = std::to_string(specularIndex++);
-		}
-
-		shader.SetInt(("material." + name + number).c_str(), i);
+		shader.SetInt(("material." + m_textures[i].name).c_str(), i);
 		glBindTexture(GL_TEXTURE_2D, m_textures[i].id);
 	}
 

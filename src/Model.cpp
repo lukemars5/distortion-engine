@@ -23,7 +23,7 @@ Model::Model(const ModelAsset& asset)
 			textures.push_back({texture.GetID(), textureReference.name, textureReference.path});
 		}
 
-		m_meshes.emplace_back(meshData, std::vector<TextureReference>{});
+		m_meshes.emplace_back(meshData, textures);
 	}
 }
 

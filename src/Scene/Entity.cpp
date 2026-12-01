@@ -1,8 +1,8 @@
-#include "Entity.h"
+#include "Distortion/Scene/Entity.h"
 
 #include <string>
 
-#include "Component.h"
+#include "Distortion/Scene/Component.h"
 
 
 Entity::Entity(const std::string& name) : m_name(name) {}

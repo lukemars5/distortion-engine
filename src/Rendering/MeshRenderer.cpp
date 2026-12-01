@@ -1,8 +1,8 @@
-#include "MeshRenderer.h"
+#include "Distortion/Rendering/MeshRenderer.h"
 
-#include "Entity.h"
-#include "Renderer.h"
-#include "Transform.h"
+#include "Distortion/Scene/Entity.h"
+#include "Distortion/Rendering/Renderer.h"
+#include "Distortion/Scene/Transform.h"
 
 MeshRenderer::MeshRenderer(Model* model) : m_model(model) {}
 

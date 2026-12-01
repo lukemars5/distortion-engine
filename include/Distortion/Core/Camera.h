@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Maths.h"
+#include "Distortion/Maths/Maths.h"
 
 class Camera
 {

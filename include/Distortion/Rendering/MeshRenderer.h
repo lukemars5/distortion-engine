@@ -1,7 +1,7 @@
 #pragma once
 
-#include "Component.h"
-#include "Model.h"
+#include "Distortion/Scene/Component.h"
+#include "Distortion/Rendering/Model.h"
 
 class Renderer;
 

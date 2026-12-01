@@ -1,9 +1,9 @@
 #pragma once
 
-#include "Camera.h"
-#include "Renderer.h"
-#include "Scene.h"
-#include "Window.h"
+#include "Distortion/Core/Camera.h"
+#include "Distortion/Rendering/Renderer.h"
+#include "Distortion/Scene/Scene.h"
+#include "Distortion/Core/Window.h"
 
 class Engine
 {

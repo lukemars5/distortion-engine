@@ -2,7 +2,7 @@
 
 #include <GLFW/glfw3.h>
 
-#include "Constants.h"
+#include "Distortion/Utilities/Constants.h"
 
 inline float lastX{ kScreenWidth / 2.0f };
 inline float lastY{ kScreenHeight / 2.0f };

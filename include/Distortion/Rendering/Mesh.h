@@ -2,9 +2,9 @@
 
 #include <vector>
 
-#include "ModelAsset.h"
-#include "Shader.h"
-#include "Texture.h"
+#include "Distortion/Assets/ModelAsset.h"
+#include "Distortion/Rendering/Shader.h"
+#include "Distortion/Rendering/Texture.h"
 
 class Mesh
 {

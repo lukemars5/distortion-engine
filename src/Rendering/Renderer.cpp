@@ -1,4 +1,4 @@
-#include "Renderer.h"
+#include "Distortion/Rendering/Renderer.h"
 
 #include <filesystem>
 #include <iostream>
@@ -7,8 +7,8 @@
 #include <stb_image.h>
 #include <glad/gl.h>
 
-#include "Model.h"
-#include "Shader.h"
+#include "Distortion/Rendering/Model.h"
+#include "Distortion/Rendering/Shader.h"
 
 void Renderer::Initialise(const int width, const int height)
 {

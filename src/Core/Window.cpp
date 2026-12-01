@@ -1,8 +1,8 @@
-#include "Window.h"
+#include "Distortion/Core/Window.h"
 
 #include <iostream>
 
-#include "Renderer.h"
+#include "Distortion/Rendering/Renderer.h"
 
 Window::Window(const int width, const int height, const char* title)
 {

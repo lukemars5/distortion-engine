@@ -1,9 +1,10 @@
 #pragma once
 
 #include <filesystem>
+
 #include <assimp/scene.h>
 
-#include "ModelAsset.h"
+#include "Distortion/Assets/ModelAsset.h"
 
 class ModelLoader
 {

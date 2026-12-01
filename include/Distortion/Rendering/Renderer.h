@@ -1,9 +1,9 @@
 #pragma once
 
-#include "Camera.h"
-#include "MeshRenderer.h"
-#include "Model.h"
-#include "Shader.h"
+#include "Distortion/Core/Camera.h"
+#include "Distortion/Rendering/MeshRenderer.h"
+#include "Distortion/Rendering/Model.h"
+#include "Distortion/Rendering/Shader.h"
 
 class Renderer
 {

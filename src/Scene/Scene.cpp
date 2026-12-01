@@ -1,6 +1,6 @@
-#include "Scene.h"
+#include "Distortion/Scene/Scene.h"
 
-#include "Entity.h"
+#include "Distortion/Scene/Entity.h"
 
 void Scene::Initialise()
 {

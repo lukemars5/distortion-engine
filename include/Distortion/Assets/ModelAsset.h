@@ -1,8 +1,8 @@
 #pragma once
 
-#include "MaterialAsset.h"
-#include "Maths.h"
-#include "TextureAsset.h"
+#include "Distortion/Assets/MaterialAsset.h"
+#include "Distortion/Maths/Maths.h"
+#include "Distortion/Assets/TextureAsset.h"
 
 struct Vertex
 {

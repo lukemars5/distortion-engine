@@ -1,4 +1,4 @@
-#include "Engine.h"
+#include "Distortion/Core/Engine.h"
 
 #include <iostream>
 #include <random>
@@ -6,10 +6,10 @@
 
 #include <glad/gl.h>
 
-#include "Constants.h"
-#include "Entity.h"
-#include "ModelLoader.h"
-#include "Transform.h"
+#include "Distortion/Utilities/Constants.h"
+#include "Distortion/Scene/Entity.h"
+#include "Distortion/Assets/ModelLoader.h"
+#include "Distortion/Scene/Transform.h"
 
 Engine::Engine() : m_window(kScreenWidth, kScreenHeight, "OpenGL 3.3")
 {

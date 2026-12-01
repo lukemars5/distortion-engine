@@ -2,9 +2,9 @@
 
 #include <memory>
 
-#include "Mesh.h"
-#include "Shader.h"
-#include "Texture.h"
+#include "Distortion/Rendering/Mesh.h"
+#include "Distortion/Rendering/Shader.h"
+#include "Distortion/Rendering/Texture.h"
 
 class Model
 {

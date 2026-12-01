@@ -1,11 +1,11 @@
-#include "ModelLoader.h"
+#include "Distortion/Assets/ModelLoader.h"
 
 #include <filesystem>
 
 #include <assimp/Importer.hpp>
 #include <assimp/postprocess.h>
 
-#include "TextureLoader.h"
+#include "Distortion/Assets/TextureLoader.h"
 
 ModelAsset ModelLoader::Load(const std::string& path)
 {

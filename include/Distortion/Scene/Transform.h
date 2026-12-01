@@ -2,8 +2,8 @@
 
 #include <glm/detail/type_quat.hpp>
 
-#include "Component.h"
-#include "Maths.h"
+#include "Distortion/Scene/Component.h"
+#include "Distortion/Maths/Maths.h"
 
 class Transform : public Component
 {

@@ -2,7 +2,7 @@
 
 #include <string>
 
-#include "Maths.h"
+#include "Distortion/Maths/Maths.h"
 
 class Shader
 {

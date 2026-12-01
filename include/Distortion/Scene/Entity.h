@@ -4,7 +4,7 @@
 #include <string>
 #include <vector>
 
-#include "Component.h"
+#include "Distortion/Scene/Component.h"
 
 class Entity
 {

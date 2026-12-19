@@ -21,8 +21,6 @@ void Renderer::Initialise(const int width, const int height)
 	glEnable(GL_DEPTH_TEST);
 	glDepthFunc(GL_LESS);
 
-	stbi_set_flip_vertically_on_load(true);
-
 	if (!m_shader.Initialise("shaders/vertex.glsl", "shaders/frag.glsl"))
 	{
 		std::cerr << "Failed to initialise Shader class" << std::endl;

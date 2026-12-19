@@ -9,6 +9,14 @@
 #include "Mesh.h"
 #include "Model.h"
 
+ModelLoader& ModelLoader::GetInstance()
+{
+	static ModelLoader instance;
+	return instance;
+}
+
+ModelLoader::ModelLoader() {}
+
 MeshData ModelLoader::LoadMesh(const std::string& path)
 {
 	Assimp::Importer importer;

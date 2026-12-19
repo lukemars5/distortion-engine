@@ -11,6 +11,8 @@ public:
 
 	static ModelLoader& GetInstance();
 
+	Model* GetModel(const std::string& modelName);
+
 private:
 	ModelLoader();
 

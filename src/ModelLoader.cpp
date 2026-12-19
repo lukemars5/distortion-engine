@@ -17,6 +17,19 @@ ModelLoader& ModelLoader::GetInstance()
 	return instance;
 }
 
+Model* ModelLoader::GetModel(const std::string& modelName)
+{
+	const auto it{ m_models.find(modelName) };
+
+	if (it == m_models.end())
+	{
+		std::cerr << "Error: Couldn't find model \"" << modelName << "\"\n";
+		return nullptr;
+	}
+
+	return &it->second;
+}
+
 ModelLoader::ModelLoader()
 {
 	LoadModels(kModelsPath);

@@ -1,11 +1,13 @@
 #include "ModelLoader.h"
 
+#include <filesystem>
 #include <iostream>
 
 #include <assimp/Importer.hpp>
 #include <assimp/postprocess.h>
 #include <assimp/scene.h>
 
+#include "Constants.h"
 #include "Mesh.h"
 #include "Model.h"
 
@@ -15,7 +17,21 @@ ModelLoader& ModelLoader::GetInstance()
 	return instance;
 }
 
-ModelLoader::ModelLoader() {}
+ModelLoader::ModelLoader()
+{
+	LoadModels(kModelsPath);
+}
+
+void ModelLoader::LoadModels(const std::string& path)
+{
+	for (const std::filesystem::directory_entry& entry : std::filesystem::directory_iterator(path))
+	{
+		if (entry.path().extension() == ".fbx" || entry.path().extension() == ".obj")
+		{
+			m_models.emplace(entry.path().filename().string(), CreateModel(entry.path().string()));
+		}
+	}
+}
 
 MeshData ModelLoader::LoadMesh(const std::string& path)
 {

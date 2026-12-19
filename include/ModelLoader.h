@@ -14,6 +14,10 @@ public:
 private:
 	ModelLoader();
 
-	MeshData LoadMesh(const std::string& path);
+	void LoadModels(const std::string& path);
+
 	Model CreateModel(const std::string& path);
+	MeshData LoadMesh(const std::string& path);
+
+	std::unordered_map<std::string, Model> m_models;
 };

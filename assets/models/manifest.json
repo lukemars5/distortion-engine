@@ -1,0 +1,12 @@
+{
+  "models": [
+    {
+      "id": "plane",
+      "path": "assets/models/plane.obj"
+    },
+    {
+      "id": "backpack",
+      "path": "assets/models/backpack.obj"
+    }
+  ]
+}

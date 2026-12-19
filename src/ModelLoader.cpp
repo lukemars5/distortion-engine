@@ -65,5 +65,5 @@ MeshData ModelLoader::LoadMesh(const std::string& path)
 
 Model ModelLoader::CreateModel(const std::string& path)
 {
-	Model model{ LoadMesh(path) };
+	return Model(LoadMesh(path));
 }

@@ -89,10 +89,10 @@ MeshData ModelLoader::LoadMesh(const std::string& path)
 
 		for (unsigned int j = 0; j < mesh->mNumFaces; ++j)
 		{
-			aiFace face{ mesh->mFaces[j] };
+			const aiFace& face{ mesh->mFaces[j] };
 			for (int k = 0; k < face.mNumIndices; ++k)
 			{
-				meshData.indices.emplace_back(face.mIndices[k]);
+				meshData.indices.emplace_back(static_cast<unsigned int>(meshData.vertices.size()) + face.mIndices[k]);
 			}
 		}
 	}

@@ -2,22 +2,18 @@
 
 #include <glad/gl.h>
 
-Mesh::Mesh(const std::vector<Vertex>& vertices, const std::vector<unsigned int>& indices, const std::vector<Texture>& textures)
-{
-	m_vertices = vertices;
-	m_indices = indices;
-	m_textures = textures;
-
-	SetupMesh();
-}
-
 Mesh::Mesh(Mesh&& other) noexcept :
 	m_vertices(std::move(other.m_vertices)),
 	m_indices(std::move(other.m_indices)),
-	m_textures(std::move(other.m_textures)),
 	m_VAO(std::exchange(other.m_VAO, 0)),
 	m_VBO(std::exchange(other.m_VBO, 0)),
 	m_EBO(std::exchange(other.m_EBO, 0)) {}
+
+Mesh::Mesh(const MeshData& data)
+{
+	m_vertices = data.vertices;
+	m_indices = data.indices;
+}
 
 Mesh::~Mesh()
 {
@@ -26,42 +22,14 @@ Mesh::~Mesh()
 	glDeleteBuffers(1, &m_EBO);
 }
 
-void Mesh::Draw(const Shader& shader) const
+void Mesh::Draw() const
 {
-	glActiveTexture(GL_TEXTURE0);
-	glBindTexture(GL_TEXTURE_2D, 0);
-
-	shader.SetBool("hasTexture", !m_textures.empty());
-
-	unsigned int diffuseIndex{ 1 };
-	unsigned int specularIndex{ 1 };
-
-	for (int i = 0; i < m_textures.size(); ++i)
-	{
-		glActiveTexture(GL_TEXTURE0 + i);
-
-		std::string number;
-		std::string name{ m_textures[i].name };
-
-		if (name == "texture_d")
-		{
-			number = std::to_string(diffuseIndex++);
-		}
-		else if (name == "texture_s")
-		{
-			number = std::to_string(specularIndex++);
-		}
-
-		shader.SetInt(("material." + name + number).c_str(), i);
-		glBindTexture(GL_TEXTURE_2D, m_textures[i].id);
-	}
-
 	glBindVertexArray(m_VAO);
 	glDrawElements(GL_TRIANGLES, m_indices.size(), GL_UNSIGNED_INT, 0);
 	glBindVertexArray(0);
 }
 
-void Mesh::SetupMesh()
+void Mesh::SetupBuffers()
 {
 	glGenVertexArrays(1, &m_VAO);
 	glGenBuffers(1, &m_VBO);

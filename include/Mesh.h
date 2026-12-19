@@ -4,7 +4,6 @@
 #include <vector>
 
 #include "Maths.h"
-#include "Shader.h"
 
 struct Vertex
 {
@@ -13,6 +12,12 @@ struct Vertex
 	Vector2 uv;
 	Vector3 tangent;
 	Vector3 bitangent;
+};
+
+struct MeshData
+{
+	std::vector<Vertex> vertices;
+	std::vector<unsigned int> indices;
 };
 
 struct Texture
@@ -25,25 +30,22 @@ struct Texture
 class Mesh
 {
 public:
-	Mesh() = delete;
-	Mesh(const Mesh&) = delete;
+	explicit Mesh(const MeshData& data);
 	Mesh(Mesh&& other) noexcept;
-	Mesh(const std::vector<Vertex>& vertices, const std::vector<unsigned int>& indices, const std::vector<Texture>& textures);
 
-	Mesh& operator=(const Mesh&) = delete;
-	
 	~Mesh();
 
-	void Draw(const Shader& shader) const;
+	Mesh(const Mesh& other) = delete;
+
+	void Draw() const;
 
 private:
-	void SetupMesh();
+	void SetupBuffers();
 
 	std::vector<Vertex> m_vertices;
 	std::vector<unsigned int> m_indices;
-	std::vector<Texture> m_textures;
 
-	unsigned int m_VAO;
-	unsigned int m_VBO;
-	unsigned int m_EBO;
+	unsigned int m_VAO{};
+	unsigned int m_VBO{};
+	unsigned int m_EBO{};
 };

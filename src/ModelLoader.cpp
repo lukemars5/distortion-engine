@@ -41,7 +41,7 @@ void ModelLoader::LoadModels(const std::string& path)
 	{
 		if (entry.path().extension() == ".fbx" || entry.path().extension() == ".obj")
 		{
-			m_models.emplace(entry.path().filename().string(), CreateModel(entry.path().string()));
+			m_models.emplace(entry.path().stem().string(), CreateModel(entry.path().string()));
 		}
 	}
 }

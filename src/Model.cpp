@@ -6,39 +6,20 @@
 #define STB_IMAGE_IMPLEMENTATION
 #include <stb_image.h>
 #include <assimp/Importer.hpp>
+#include <assimp/postprocess.h>
 #include <glad/gl.h>
 
-Model::Model(const ModelAsset& asset)
-{
-	m_rootNode = asset.rootNode;
 
-	for (const MeshData& meshData : asset.meshes)
-	{
-		m_meshes.emplace_back(meshData, std::vector<Texture>{});
-	}
+Model::Model(const std::string& path)
+{
+	LoadModel(path);
 }
 
-void Model::Draw(const Shader& shader, const Matrix4& transform) const
+void Model::Draw(const Shader& shader) const
 {
-	DrawNode(m_rootNode, transform, shader);
-}
-
-void Model::DrawNode(const ModelNode& node, const Matrix4& parentTransform, const Shader& shader) const
-{
-	const Matrix4 nodeTransform{ parentTransform * node.localTransform };
-	shader.SetMatrix4("model", nodeTransform);
-
-	for (const unsigned int meshIndex : node.meshIndices)
+	for (int i = 0; i < m_meshes.size(); ++i)
 	{
-		if (meshIndex < m_meshes.size())
-		{
-			m_meshes[meshIndex].Draw(shader);
-		}
-	}
-
-	for (const ModelNode& child : node.children)
-	{
-		DrawNode(child, nodeTransform, shader);
+		m_meshes[i].Draw(shader);
 	}
 }
 
@@ -94,6 +75,100 @@ unsigned int Model::LoadTextureFromFile(const std::string& path, const std::stri
 	}
 
 	return id;
+}
+
+void Model::LoadModel(const std::string& path)
+{
+	Assimp::Importer importer;
+	const aiScene* scene = importer.ReadFile(path, aiPostProcessSteps::aiProcess_Triangulate | aiPostProcessSteps::aiProcess_FlipUVs);
+
+	if (!scene || scene->mFlags & AI_SCENE_FLAGS_INCOMPLETE || !scene->mRootNode)
+	{
+		std::cerr << "ERROR::ASSIMP::" << importer.GetErrorString() << std::endl;
+		return;
+	}
+
+	m_directory = path.substr(0, path.find_last_of("/"));
+
+	ProcessNode(scene->mRootNode, scene);
+}
+
+void Model::ProcessNode(aiNode* node, const aiScene* scene)
+{
+	for (unsigned int i = 0; i < node->mNumMeshes; ++i)
+	{
+		aiMesh* mesh = scene->mMeshes[node->mMeshes[i]];
+		m_meshes.emplace_back(ProcessMesh(mesh, scene));
+	}
+
+	for (unsigned int i = 0; i < node->mNumChildren; ++i)
+	{
+		ProcessNode(node->mChildren[i], scene);
+	}
+}
+
+Mesh Model::ProcessMesh(aiMesh* mesh, const aiScene* scene)
+{
+	std::vector<Vertex> vertices;
+	std::vector<unsigned int> indices;
+	std::vector<Texture> textures;
+
+	for (unsigned int i = 0; i < mesh->mNumVertices; ++i)
+	{
+		Vertex vertex;
+
+		Vector3 vector{ Vector3(mesh->mVertices[i].x, mesh->mVertices[i].y, mesh->mVertices[i].z) };
+		vertex.position = vector;
+
+		if (mesh->HasNormals())
+		{
+			vector = Vector3(mesh->mNormals[i].x, mesh->mNormals[i].y, mesh->mNormals[i].z);
+			vertex.normal = vector;
+		}
+
+		if (mesh->HasTextureCoords(0))
+		{
+			Vector2 uv{ Vector2(mesh->mTextureCoords[0][i].x, mesh->mTextureCoords[0][i].y) };
+			vertex.uv = uv;
+
+			if (mesh->HasTangentsAndBitangents())
+			{
+				vector = Vector3(mesh->mTangents[i].x, mesh->mTangents[i].y, mesh->mTangents[i].z);
+				vertex.tangent = vector;
+
+				vector = Vector3(mesh->mBitangents[i].x, mesh->mBitangents[i].y, mesh->mBitangents[i].z);
+				vertex.bitangent = vector;
+			}
+		}
+		else
+		{
+			vertex.uv = Vector2(0.0f);
+		}
+
+		vertices.emplace_back(vertex);
+	}
+
+	for (unsigned int i = 0; i < mesh->mNumFaces; ++i)
+	{
+		aiFace face{ mesh->mFaces[i] };
+		for (int j = 0; j < face.mNumIndices; ++j)
+		{
+			indices.emplace_back(face.mIndices[j]);
+		}
+	}
+
+	aiMaterial* material{ scene->mMaterials[mesh->mMaterialIndex] };
+
+	std::vector<Texture> diffuseMaps{ LoadMaterialTextures(material, aiTextureType_DIFFUSE, "diffuse") };
+	textures.insert(textures.end(), diffuseMaps.begin(), diffuseMaps.end());
+
+	std::vector<Texture> specularMaps = LoadMaterialTextures(material, aiTextureType_SPECULAR, "specular");
+	textures.insert(textures.end(), specularMaps.begin(), specularMaps.end());
+	// 3. normal maps
+	std::vector<Texture> normalMaps = LoadMaterialTextures(material, aiTextureType_NORMALS, "normal");
+	textures.insert(textures.end(), normalMaps.begin(), normalMaps.end());
+
+	return Mesh(vertices, indices, textures);
 }
 
 std::vector<Texture> Model::LoadMaterialTextures(const aiMaterial* material, const aiTextureType textureType, const std::string& name)

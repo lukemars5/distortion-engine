@@ -8,7 +8,6 @@
 
 #include "Constants.h"
 #include "Entity.h"
-#include "ModelLoader.h"
 #include "Transform.h"
 
 Engine::Engine() : m_window(kScreenWidth, kScreenHeight, "OpenGL 3.3")
@@ -27,10 +26,7 @@ void Engine::Run()
 
 	m_renderer.Initialise(kScreenWidth, kScreenHeight);
 
-	ModelLoader loader;
-	ModelAsset asset{ loader.Load("assets/models/backpack.obj") };
-	Model* backpack = new Model(asset);
-
+	Model* backpack{ new Model("assets/models/backpack.obj") };
 	constexpr int rows{ 5 };
 	constexpr int columns{ 5 };
 	constexpr float spacing{ 5.0f };
@@ -58,13 +54,11 @@ void Engine::Run()
 		}
 	}
 
-	asset = loader.Load("assets/models/glock.fbx");
-	Model* gun{ new Model(asset) };
-	Entity* entity{ m_scene.CreateEntity("gun_")};
+	Model* plane{ new Model("assets/models/plane.obj") };
+	Entity* entity{ m_scene.CreateEntity("plane_")};
 	Transform& transform{ *entity->AddComponent<Transform>()};
-	transform.SetPosition(Vector3(-10.0f, 0.0f, 0.0f));
-	transform.SetScale(Vector3(0.1f));
-	entity->AddComponent<MeshRenderer>(gun);
+	transform.SetScale(Vector3(10.0f));
+	entity->AddComponent<MeshRenderer>(plane);
 
 	m_scene.Initialise();
 
@@ -89,8 +83,8 @@ void Engine::Run()
 	delete backpack;
 	backpack = nullptr;
 
-	delete gun;
-	gun = nullptr;
+	delete plane;
+	plane = nullptr;
 }
 
 void Engine::ProcessInput(const float deltaTime)
@@ -100,16 +94,13 @@ void Engine::ProcessInput(const float deltaTime)
 		glfwSetWindowShouldClose(m_window.GetWindow(), true);
 	}
 
-	if (glfwGetKey(m_window.GetWindow(), GLFW_KEY_TAB) == GLFW_PRESS && !m_wireframePressed)
+	if (glfwGetKey(m_window.GetWindow(), GLFW_KEY_Q) == GLFW_PRESS)
 	{
-		m_renderWireframe = !m_renderWireframe;
-		m_wireframePressed = true;
-
-		glPolygonMode(GL_FRONT_AND_BACK, m_renderWireframe ? GL_LINE : GL_FILL);
+		glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
 	}
-	if (glfwGetKey(m_window.GetWindow(), GLFW_KEY_TAB) == GLFW_RELEASE)
+	if (glfwGetKey(m_window.GetWindow(), GLFW_KEY_E) == GLFW_PRESS)
 	{
-		m_wireframePressed = false;
+		glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
 	}
 
 	if (glfwGetKey(m_window.GetWindow(), GLFW_KEY_W) == GLFW_PRESS)

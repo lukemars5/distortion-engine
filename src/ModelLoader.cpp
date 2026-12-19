@@ -1,15 +1,19 @@
 #include "ModelLoader.h"
 
+#include <cassert>
 #include <filesystem>
+#include <fstream>
 #include <iostream>
 
 #include <assimp/Importer.hpp>
 #include <assimp/postprocess.h>
 #include <assimp/scene.h>
+#include <nlohmann/json.hpp>
 
 #include "Constants.h"
 #include "Mesh.h"
 #include "Model.h"
+#include "Utilities.h"
 
 ModelLoader& ModelLoader::GetInstance()
 {
@@ -32,7 +36,8 @@ Model* ModelLoader::GetModel(const std::string& modelName)
 
 ModelLoader::ModelLoader()
 {
-	LoadModels(kModelsPath);
+	// LoadModels(kModelsPath);
+	LoadManifest(kModelManifestPath);
 }
 
 void ModelLoader::LoadModels(const std::string& path)
@@ -98,6 +103,17 @@ MeshData ModelLoader::LoadMesh(const std::string& path)
 	}
 
 	return meshData;
+}
+
+std::vector<ModelConfig> ModelLoader::LoadManifest(const std::string& path)
+{
+	std::ifstream file(kModelManifestPath);
+	assert(file);
+
+	nlohmann::json data = nlohmann::json::parse(file);
+	assert(!data.is_null() && data.contains("models"));
+
+	return data["models"].get<std::vector<ModelConfig>>();
 }
 
 Model ModelLoader::CreateModel(const std::string& path)

@@ -55,6 +55,7 @@ add_executable(distortion-engine
 		src/MeshRenderer.cpp
 		src/Scene.cpp
 		src/ModelLoader.cpp
+		src/Utilities.cpp
 )
 
 add_custom_target(CopyAssets

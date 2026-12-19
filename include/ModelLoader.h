@@ -3,6 +3,12 @@
 #include "Mesh.h"
 #include "Model.h"
 
+struct ModelConfig
+{
+	std::string id;
+	std::string path;
+};
+
 class ModelLoader
 {
 public:
@@ -17,9 +23,9 @@ private:
 	ModelLoader();
 
 	void LoadModels(const std::string& path);
-
 	Model CreateModel(const std::string& path);
 	MeshData LoadMesh(const std::string& path);
+	std::vector<ModelConfig> LoadManifest(const std::string& path);
 
 	std::unordered_map<std::string, Model> m_models;
 };

@@ -52,23 +52,22 @@ MeshData ModelLoader::LoadMesh(const std::string& path)
 	Assimp::Importer importer;
 	const aiScene* scene{ importer.ReadFile(path, aiPostProcessSteps::aiProcess_Triangulate | aiPostProcessSteps::aiProcess_FlipUVs) };
 
-	MeshData meshData{};
-
 	if (!scene || scene->mFlags & AI_SCENE_FLAGS_INCOMPLETE || !scene->mRootNode)
 	{
 		std::cerr << "Assimp Error: " << importer.GetErrorString() << std::endl;
-		return meshData;
+		return{};
 	}
+
+	MeshData meshData{};
 
 	for (unsigned int i = 0; i < scene->mNumMeshes; ++i)
 	{
 		const unsigned int baseVertex = static_cast<unsigned int>(meshData.vertices.size());
-
 		const aiMesh* mesh{ scene->mMeshes[i] };
 
 		for (unsigned int j = 0; j < mesh->mNumVertices; ++j)
 		{
-			Vertex vertex;
+			Vertex vertex{};
 			vertex.position = Vector3(mesh->mVertices[j].x, mesh->mVertices[j].y, mesh->mVertices[j].z);
 
 			if (mesh->HasNormals())

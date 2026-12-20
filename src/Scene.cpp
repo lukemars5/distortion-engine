@@ -36,6 +36,12 @@ void Scene::Initialise()
 		}
 	}
 
+	Entity* plane{ CreateEntity("plane") };
+	Transform& transform{ *plane->AddComponent<Transform>() };
+	transform.SetPosition(Vector3(0.0f, -5.0f, 0.0f));
+	transform.SetScale(Vector3(10.0f));
+	plane->AddComponent<MeshRenderer>(ModelLoader::GetInstance().GetModel("plane"));
+
 	for (const std::unique_ptr<Entity>& entity : m_entities)
 	{
 		entity->Initialise();

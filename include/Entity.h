@@ -5,6 +5,14 @@
 #include <vector>
 
 #include "Component.h"
+#include "Transform.h"
+
+struct EntityConfig
+{
+	std::string name{ "Entity" };
+	std::string model;
+	TransformData transform;
+};
 
 class Entity
 {

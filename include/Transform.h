@@ -5,6 +5,13 @@
 #include "Component.h"
 #include "Maths.h"
 
+struct TransformData
+{
+	Vector3 position{};
+	Vector3 rotation{};
+	Vector3 scale{ Vector3(1.0f) };
+};
+
 class Transform : public Component
 {
 public:

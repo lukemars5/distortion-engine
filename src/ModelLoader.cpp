@@ -44,6 +44,12 @@ void ModelLoader::LoadModels(const std::vector<ModelConfig>& manifest)
 {
 	for (const ModelConfig& config : manifest)
 	{
+		if (m_models.contains(config.id))
+		{
+			std::cerr << "Warning: Duplicate model ID \"" << config.id << "\"\n";
+			continue;
+		}
+
 		m_models.emplace(config.id, CreateModel(config.path));
 	}
 }

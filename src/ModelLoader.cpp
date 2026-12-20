@@ -36,18 +36,14 @@ Model* ModelLoader::GetModel(const std::string& modelName)
 
 ModelLoader::ModelLoader()
 {
-	// LoadModels(kModelsPath);
-	LoadManifest(kModelManifestPath);
+	LoadModels(LoadManifest(kModelManifestPath));
 }
 
-void ModelLoader::LoadModels(const std::string& path)
+void ModelLoader::LoadModels(const std::vector<ModelConfig>& manifest)
 {
-	for (const std::filesystem::directory_entry& entry : std::filesystem::directory_iterator(path))
+	for (const ModelConfig& config : manifest)
 	{
-		if (entry.path().extension() == ".fbx" || entry.path().extension() == ".obj")
-		{
-			m_models.emplace(entry.path().stem().string(), CreateModel(entry.path().string()));
-		}
+		m_models.emplace(config.id, CreateModel(config.path));
 	}
 }
 

@@ -22,7 +22,7 @@ public:
 private:
 	ModelLoader();
 
-	void LoadModels(const std::string& path);
+	void LoadModels(const std::vector<ModelConfig>& manifest);
 	Model CreateModel(const std::string& path);
 	MeshData LoadMesh(const std::string& path);
 	std::vector<ModelConfig> LoadManifest(const std::string& path);

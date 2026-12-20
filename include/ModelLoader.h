@@ -23,9 +23,10 @@ private:
 	ModelLoader();
 
 	void LoadModels(const std::vector<ModelConfig>& manifest);
-	Model CreateModel(const std::string& path);
-	MeshData LoadMesh(const std::string& path);
-	std::vector<ModelConfig> LoadManifest(const std::string& path);
+
+	static std::vector<ModelConfig> LoadManifest(const std::string& path);
+	static Model CreateModel(const std::string& path);
+	static MeshData LoadMesh(const std::string& path);
 
 	std::unordered_map<std::string, Model> m_models;
 };

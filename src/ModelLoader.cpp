@@ -54,6 +54,28 @@ void ModelLoader::LoadModels(const std::vector<ModelConfig>& manifest)
 	}
 }
 
+std::vector<ModelConfig> ModelLoader::LoadManifest(const std::string& path)
+{
+	std::ifstream file(path);
+	if (!file.is_open() || !file)
+	{
+		throw std::runtime_error("Error: Failed to open model manifest: " + path);
+	}
+
+	nlohmann::json data = nlohmann::json::parse(file);
+	if (!data.contains("models") || !data["models"].is_array())
+	{
+		throw std::runtime_error("Error: Invalid model manifest");
+	}
+
+	return data["models"].get<std::vector<ModelConfig>>();
+}
+
+Model ModelLoader::CreateModel(const std::string& path)
+{
+	return Model(LoadMesh(path));
+}
+
 MeshData ModelLoader::LoadMesh(const std::string& path)
 {
 	Assimp::Importer importer;
@@ -107,26 +129,4 @@ MeshData ModelLoader::LoadMesh(const std::string& path)
 	}
 
 	return meshData;
-}
-
-std::vector<ModelConfig> ModelLoader::LoadManifest(const std::string& path)
-{
-	std::ifstream file(path);
-	if (!file.is_open() || !file)
-	{
-		throw std::runtime_error("Error: Failed to open model manifest: " + path);
-	}
-
-	nlohmann::json data = nlohmann::json::parse(file);
-	if (!data.contains("models") || !data["models"].is_array())
-	{
-		throw std::runtime_error("Error: Invalid model manifest");
-	}
-
-	return data["models"].get<std::vector<ModelConfig>>();
-}
-
-Model ModelLoader::CreateModel(const std::string& path)
-{
-	return Model(LoadMesh(path));
 }

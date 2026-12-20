@@ -2,21 +2,33 @@
   "gameObjects": [
     {
       "name": "Plane",
-      "transform": {
-        "position": [ -10.0, 0.0, 5.0 ],
-        "rotation": [ 0.0, 0.0, 0.0 ],
-        "scale": [ 3.0, 3.0, 3.0 ]
-      },
-      "model": "plane"
+      "components": [
+        {
+          "type": "Transform",
+          "position": [-10.0, 0.0, 5.0],
+          "rotation": [0.0, 0.0, 0.0],
+          "scale": [3.0, 3.0, 3.0]
+        },
+        {
+          "type": "MeshRenderer",
+          "model": "plane"
+        }
+      ]
     },
     {
       "name": "Backpack",
-      "transform": {
-        "position": [ 10.0, 0.0, 5.0 ],
-        "rotation": [ 0.0, 0.0, 0.0 ],
-        "scale": [ 1.0, 1.0, 1.0 ]
-      },
-      "model": "backpack"
+      "components": [
+        {
+          "type": "Transform",
+          "position": [10.0, 0.0, 5.0],
+          "rotation": [0.0, 0.0, 0.0],
+          "scale": [1.0, 1.0, 1.0]
+        },
+        {
+          "type": "MeshRenderer",
+          "model": "backpack"
+        }
+      ]
     }
   ]
 }

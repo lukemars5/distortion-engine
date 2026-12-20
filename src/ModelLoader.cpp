@@ -62,6 +62,8 @@ MeshData ModelLoader::LoadMesh(const std::string& path)
 
 	for (unsigned int i = 0; i < scene->mNumMeshes; ++i)
 	{
+		const unsigned int baseVertex = static_cast<unsigned int>(meshData.vertices.size());
+
 		const aiMesh* mesh{ scene->mMeshes[i] };
 
 		for (unsigned int j = 0; j < mesh->mNumVertices; ++j)
@@ -93,7 +95,7 @@ MeshData ModelLoader::LoadMesh(const std::string& path)
 			const aiFace& face{ mesh->mFaces[j] };
 			for (int k = 0; k < face.mNumIndices; ++k)
 			{
-				meshData.indices.emplace_back(static_cast<unsigned int>(meshData.vertices.size()) + face.mIndices[k]);
+				meshData.indices.emplace_back(baseVertex + face.mIndices[k]);
 			}
 		}
 	}

@@ -1,9 +1,9 @@
 #include "ModelLoader.h"
 
-#include <cassert>
 #include <filesystem>
 #include <fstream>
 #include <iostream>
+#include <stdexcept>
 
 #include <assimp/Importer.hpp>
 #include <assimp/postprocess.h>
@@ -13,6 +13,7 @@
 #include "Constants.h"
 #include "Mesh.h"
 #include "Model.h"
+// ReSharper disable once CppUnusedIncludeDirective
 #include "Utilities.h"
 
 ModelLoader& ModelLoader::GetInstance()
@@ -104,11 +105,17 @@ MeshData ModelLoader::LoadMesh(const std::string& path)
 
 std::vector<ModelConfig> ModelLoader::LoadManifest(const std::string& path)
 {
-	std::ifstream file(kModelManifestPath);
-	assert(file);
+	std::ifstream file(path);
+	if (!file.is_open() || !file)
+	{
+		throw std::runtime_error("Error: Failed to open model manifest: " + path);
+	}
 
 	nlohmann::json data = nlohmann::json::parse(file);
-	assert(!data.is_null() && data.contains("models"));
+	if (!data.contains("models") || !data["models"].is_array())
+	{
+		throw std::runtime_error("Error: Invalid model manifest");
+	}
 
 	return data["models"].get<std::vector<ModelConfig>>();
 }
